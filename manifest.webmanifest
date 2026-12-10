@@ -1,0 +1,17 @@
+{
+  "name": "BinaMenu",
+  "short_name": "BinaMenu",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#008b57",
+  "icons": [
+    {
+      "src": "/binamenu-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BinaMenu | Malaysia's simplest tap-to-menu solution</title>
 <meta name="description" content="Menu digital dan sistem pesanan meja untuk restoran dan kafe. Sticker NFC + QR siap ikut nombor meja, pesanan terus ke skrin kru.">
-<meta property="og:title" content="Bina Menu oleh BinaLab">
+<meta property="og:title" content="BinaMenu oleh BinaLab">
 <meta property="og:description" content="Tap sticker. Pesan dari meja. Kru terus terima pesanan.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0f2347">
@@ -165,7 +165,7 @@ section { padding-block: clamp(64px, 9vw, 104px) }
 .calc .btns { display: flex; flex-wrap: wrap; gap: 10px }
 
 /* Harga */
-.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; gap: 20px; margin-top: 40px; align-items: stretch }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: center; gap: 20px; margin-top: 40px; align-items: stretch }
 @media (max-width: 920px) { .plans { grid-template-columns: 1fr; max-width: 460px; margin-inline: auto } }
 .plan { border-radius: 22px; border: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; gap: 16px; position: relative; background: #fff }
 .plan.hot { border: 2px solid var(--green); box-shadow: 0 24px 50px -24px rgb(18 163 107 / .45) }
@@ -222,12 +222,12 @@ footer .owner-link:hover { color: var(--green-deep) }
 
 <nav class="nav" aria-label="Utama">
   <div class="wrap">
-    <a class="brand" href="#"><b>Bina Menu</b><span>oleh BinaLab</span></a>
+    <a class="brand" href="#"><b>BinaMenu</b><span>oleh BinaLab</span></a>
     <div class="nav-links">
       <a href="#cara">Cara ia berfungsi</a>
       <a href="#sticker">Sticker</a>
       <a href="#pos">Dah ada POS?</a>
-      <a href="#harga">Harga</a>
+      <a href="#harga">Harga</a><a href="#addons">Add-on</a>
       <a href="#soalan">Soalan</a>
     </div>
     <a class="btn btn-green" href="#hubungi">Tempah demo</a>
@@ -247,13 +247,13 @@ footer .owner-link:hover { color: var(--green-deep) }
       </div>
       <ul class="hero-points">
         <li>Tiada app untuk dimuat turun</li>
-        <li>Pesanan masuk ikut nombor meja</li>
+        <li>Menu digital dahulu · ordering akan datang</li>
         <li>Sesuai walaupun kedai dah ada POS</li>
       </ul>
     </div>
 
     <div class="demo" aria-label="Contoh: pelanggan pesan dari telefon, pesanan muncul di skrin kru">
-      <span class="label">Contoh paparan</span>
+      <span class="label">Konsep Smart · akan datang</span>
       <div class="phone">
         <div class="screen">
           <div class="screen-top"><small>Menu</small><b>Kafe Anda</b><span class="tbl">Meja 5</span></div>
@@ -309,34 +309,34 @@ footer .owner-link:hover { color: var(--green-deep) }
 
 <section id="sticker" class="sticker-sec" aria-labelledby="sticker-h">
   <div class="wrap">
-    <p class="eyebrow" style="text-align:center">Sticker meja</p>
+    <p class="eyebrow" style="text-align:center">Konsep Smart · akan datang</p>
     <h2 id="sticker-h" style="text-align:center;margin-top:12px">Satu sticker untuk setiap meja</h2>
-    <p class="lead center" style="text-align:center;margin-top:14px">Saiz kad bank (85.6 × 54mm), design standard Bina Menu, siap dengan tag NFC di belakang. Setiap sticker ada nama kedai, QR dan nombor meja sendiri.</p>
+    <p class="lead center" style="text-align:center;margin-top:14px">Saiz kad bank (85.6 × 54mm), design standard BinaMenu, siap dengan tag NFC di belakang. Sticker standard mempunyai QR unik dan nombor siri. Outlet dan meja dipadankan dalam sistem.</p>
     <div class="sticker-grid">
       <div class="preview">
-        <svg viewBox="0 0 856 540" role="img" aria-label="Contoh sticker meja Bina Menu">
+        <svg viewBox="0 0 856 540" role="img" aria-label="Contoh sticker meja BinaMenu">
           <rect width="856" height="540" rx="32" fill="#0f2347"/>
           <path d="M520 0h304a32 32 0 0 1 32 32v476a32 32 0 0 1-32 32H520z" fill="#12a36b"/>
           <rect x="568" y="54" width="240" height="240" rx="20" fill="#fff"/>
           <g fill="#0f2347" id="qr-sample"></g>
           <rect x="570" y="340" width="236" height="76" rx="38" fill="#fff"/>
-          <text x="688" y="392" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="40" letter-spacing="3" fill="#0f2347">MEJA 08</text>
-          <text x="60" y="92" font-family="Arial, sans-serif" font-weight="700" font-size="26" letter-spacing="3" fill="#9fb3d9">KAFE ANDA</text>
+          <text x="688" y="392" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="40" letter-spacing="3" fill="#0f2347">BM-000031</text>
+          <text x="60" y="92" font-family="Arial, sans-serif" font-weight="700" font-size="26" letter-spacing="3" fill="#9fb3d9">BINAMENU</text>
           <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M70 170a30 30 0 0 1 0 60"/><path d="M95 145a65 65 0 0 1 0 110"/><path d="M120 120a100 100 0 0 1 0 160"/></g>
           <text x="60" y="360" font-family="Arial, sans-serif" font-weight="700" font-size="72" fill="#fff">Tap atau</text>
           <text x="60" y="435" font-family="Arial, sans-serif" font-weight="700" font-size="72" fill="#12a36b">imbas</text>
-          <text x="60" y="490" font-family="Arial, sans-serif" font-size="26" fill="#c4cfe4">untuk lihat menu · Bina Menu</text>
+          <text x="60" y="490" font-family="Arial, sans-serif" font-size="26" fill="#c4cfe4">untuk lihat menu · BinaMenu</text>
         </svg>
         <div class="layers" aria-label="Susunan pemasangan"><span>Sticker bercetak</span>→<span>Tag NFC di belakang</span>→<span>Stand atau permukaan meja</span></div>
       </div>
       <div class="panel">
-        <h3>RM5 setiap sticker</h3>
+        <h3>RM5 setiap sticker (harga indikatif)</h3>
         <p class="note" style="font-size:15px">Bayar sekali. Satu sticker untuk satu meja, sudah diprogram dan diuji sebelum dihantar.</p>
         <ul style="margin:0;padding-left:18px;display:grid;gap:8px;color:var(--muted)">
           <li>Design sama untuk semua kedai, jadi cepat dicetak dan dihantar</li>
-          <li>Nama kedai, QR dan nombor meja dicetak berbeza untuk setiap meja</li>
+          <li>QR dan nombor siri unik; outlet dan meja dipadankan dalam sistem</li>
           <li>Telefon tanpa NFC boleh imbas QR pada sticker yang sama</li>
-          <li>Naik taraf Lite ke Smart guna sticker yang sama</li>
+          <li>Naik taraf Lite, Smart atau Pro guna sticker yang sama</li>
         </ul>
       </div>
     </div>
@@ -345,19 +345,19 @@ footer .owner-link:hover { color: var(--green-deep) }
 
 <section aria-labelledby="kit-h">
   <div class="wrap">
-    <p class="eyebrow">Kit Bina Menu</p>
+    <p class="eyebrow">Kit BinaMenu</p>
     <h2 id="kit-h" style="margin-top:12px">Sampai siap, anda hanya tampal</h2>
     <div class="kit">
-      <div class="card"><span class="em" aria-hidden="true">📶</span><h3>Tag NFC diprogram</h3><p>Setiap tag ditulis dengan pautan meja masing-masing dan diuji sebelum dipos.</p></div>
-      <div class="card"><span class="em" aria-hidden="true">🏷️</span><h3>Sticker saiz kad bank</h3><p>Design standard dengan nama kedai, QR dan nombor meja untuk telefon tanpa NFC.</p></div>
+      <div class="card"><span class="em" aria-hidden="true">📶</span><h3>Tag NFC diprogram</h3><p>Setiap tag ditulis dengan pautan unik dan diuji sebelum dipos.</p></div>
+      <div class="card"><span class="em" aria-hidden="true">🏷️</span><h3>Sticker saiz kad bank</h3><p>Design standard dengan QR unik dan nombor siri untuk telefon tanpa NFC.</p></div>
       <div class="card"><span class="em" aria-hidden="true">🎬</span><h3>Video panduan</h3><p>Cara tampal, log masuk, isi menu dan buat pesanan ujian. Staf boleh ikut sendiri.</p></div>
       <div class="card"><span class="em" aria-hidden="true">📦</span><h3>Pos atau kami pasang</h3><p>Setiap set dilabel ikut nombor meja. Pos ke kedai anda, atau kru kami pasang di Kota Bharu.</p></div>
     </div>
     <ol class="timeline" aria-label="Langkah aktifkan">
       <li><b>1. Hantar butiran</b>Nama outlet, e-mel owner dan bilangan meja.</li>
-      <li><b>2. Kami sediakan</b>Sticker dicetak, tag diprogram dan diuji, kemudian dipos atau dipasang.</li>
-      <li><b>3. Tampal &amp; isi menu</b>Tampal ikut nombor meja. Staf masukkan menu sendiri.</li>
-      <li><b>4. Pesanan ujian</b>Tap satu sticker, hantar pesanan, pastikan ia muncul di skrin kru.</li>
+      <li><b>2. Kami sediakan</b>Sticker standard dipadankan dengan outlet, diprogram dan diuji sebelum dihantar.</li>
+      <li><b>3. Tampal &amp; isi menu</b>Tampal sticker pada meja yang ditetapkan. Staf masukkan menu sendiri.</li>
+      <li><b>4. Pesanan ujian</b>Tap satu sticker dan pastikan menu yang betul dibuka.</li>
     </ol>
   </div>
 </section>
@@ -366,7 +366,8 @@ footer .owner-link:hover { color: var(--green-deep) }
   <div class="wrap">
     <p class="eyebrow" style="text-align:center">Harga</p>
     <h2 id="harga-h" style="text-align:center;margin-top:12px">Satu harga bulanan bagi setiap outlet</h2>
-    <div class="plans plans-2">
+    <p class="lead center" style="margin-top:14px">Lite ialah fokus pelancaran pertama. Smart dan Pro dalam perancangan. Harga indikatif, tertakluk kepada pengesahan.</p>
+    <div class="plans">
       <article class="plan">
         <h3>Lite</h3>
         <p class="for">Untuk kedai yang hanya mahu menu digital.</p>
@@ -379,10 +380,10 @@ footer .owner-link:hover { color: var(--green-deep) }
           <li>Tanda item habis dengan satu tekan</li>
           <li>Pilih gaya paparan dan warna kedai</li>
         </ul>
-        <a class="btn btn-ghost" href="#mula" data-plan="Lite">Pilih Lite</a>
+        <a class="btn btn-ghost" href="#mula" data-plan="Lite">Minat Lite</a>
       </article>
       <article class="plan hot">
-        <span class="tag">DISYORKAN</span>
+        <span class="tag">AKAN DATANG</span>
         <h3>Smart</h3>
         <p class="for">Untuk kedai yang ambil order di meja dan sesak waktu puncak.</p>
         <div class="price"><b>RM69</b><span>/bulan</span></div>
@@ -395,25 +396,35 @@ footer .owner-link:hover { color: var(--green-deep) }
           <li>Mod pelayan: kru ambil order guna telefon</li>
           <li>Laporan penggunaan mingguan</li>
         </ul>
-        <a class="btn btn-green" href="#mula" data-plan="Smart">Pilih Smart</a>
+        <a class="btn btn-green" href="#mula" data-plan="Smart">Minat Smart</a>
+      </article>
+      <article class="plan">
+        <span class="tag">AKAN DATANG</span>
+        <h3>Pro</h3><p class="for">Untuk restoran yang mahu menerima pesanan pickup dari luar kedai.</p>
+        <div class="price"><b>RM99</b><span>/bulan</span></div>
+        <p class="start">+ RM5 setiap sticker standard (sekali bayar)</p>
+        <ul><li>Semua dalam Smart</li><li>Website ordering restoran sendiri</li><li>Pickup segera atau berjadual</li><li>Semakan status pesanan</li><li>Bayaran semasa pickup atau DuitNow QR manual (pilihan)</li><li>Tiada komisen pesanan BinaMenu</li></ul>
+        <a class="btn btn-ghost" href="#mula" data-plan="Pro">Minat Pro</a>
       </article>
     </div>
     <div class="fine">
-      <p>Contoh 10 meja: Lite RM29 + RM50 sticker = RM79 untuk mula, kemudian RM29/bulan. Smart = RM119 untuk mula, kemudian RM69/bulan.</p>
+      <p>Contoh 10 meja: Lite RM29 + RM50 sticker = RM79 untuk mula, kemudian RM29/bulan. Smart = RM119 dan Pro = RM149 untuk mula, berdasarkan harga indikatif.</p>
       <p>Belum termasuk pos atau caj pemasangan. Tablet atau telefon untuk skrin kru disediakan oleh kedai. Pelanggan bayar di kaunter seperti biasa.</p>
     </div>
   </div>
 </section>
 
+<section id="addons"><div class="wrap"><p class="eyebrow">Add-on pilihan</p><h2 style="margin-top:12px">Jadikan BinaMenu milik jenama anda</h2><div class="get"><article class="opt"><h3>Custom Menu Design</h3><p>Reka bentuk menu mengikut identiti restoran atau tema bermusim seperti Ramadan, Raya dan promosi khas. Caj sekali setiap reka bentuk, melalui sebut harga.</p></article><article class="opt"><h3>Custom NFC Sticker</h3><p>Sticker NFC dengan logo, warna dan identiti restoran sendiri. Caj reka bentuk dan cetakan melalui sebut harga.</p></article></div></div></section>
+<section id="pickup" style="background:var(--soft)"><div class="wrap"><p class="eyebrow">Pro · Akan datang</p><h2 style="margin-top:12px">Pesan dari mana-mana. Ambil di kedai.</h2><p class="lead" style="margin-top:14px">Website ordering dengan pautan restoran sendiri, contohnya keduakopi.binamenu.com (ilustrasi domain). Kongsi melalui media sosial dan WhatsApp.</p><div class="steps"><div class="step"><span class="n">1</span><h3>Pilih menu</h3><p>Pelanggan pilih makanan dan waktu pickup.</p></div><div class="step"><span class="n">2</span><h3>Kru terima pesanan</h3><p>Pesanan pickup dan dine-in masuk ke dashboard kru yang sama.</p></div><div class="step"><span class="n">3</span><h3>Ambil dan bayar</h3><p>Bayar terus kepada restoran ketika pickup atau melalui DuitNow QR manual jika diaktifkan.</p></div></div><p class="lead" style="margin-top:24px"><strong>Zero Commission. Direct Payment. Full Control.</strong> Tiada integrasi payment gateway untuk pesanan restoran.</p></div></section>
 <section id="mula" aria-labelledby="mula-h">
   <div class="wrap">
     <p class="eyebrow" style="text-align:center">Cara mula</p>
     <h2 id="mula-h" style="text-align:center;margin-top:12px">Pilih cara terima kit</h2>
     <div class="get">
       <div class="opt main">
-        <h3>Bayar dalam talian &amp; pos</h3>
-        <p>Bayar terus dengan Stripe. Kit sampai dengan video panduan, dan staf tampal serta aktifkan sendiri.</p>
-        <ul><li>Untuk kedai di seluruh Malaysia</li><li>Kos pos dikira semasa bayaran</li><li>Bantuan melalui WhatsApp jika tersekat</li></ul>
+        <h3>Tempah kit &amp; pos</h3>
+        <p>Hubungi kami melalui WhatsApp untuk pengesahan tempahan dan bayaran. Kit sampai dengan video panduan, dan staf tampal serta aktifkan sendiri.</p>
+        <ul><li>Untuk kedai di seluruh Malaysia</li><li>Kos pos disahkan sebelum bayaran</li><li>Bantuan melalui WhatsApp jika tersekat</li></ul>
       </div>
       <div class="opt">
         <h3>Kami datang pasang (Kota Bharu)</h3>
@@ -423,14 +434,14 @@ footer .owner-link:hover { color: var(--green-deep) }
     </div>
     <form class="calc" id="calc" aria-label="Kira jumlah mula">
       <label class="field" for="c-plan">Pelan
-        <select id="c-plan"><option value="Smart">Smart · RM69/bulan</option><option value="Lite">Lite · RM29/bulan</option></select>
+        <select id="c-plan"><option value="Lite">Lite · RM29/bulan</option><option value="Smart">Smart · RM69/bulan (akan datang)</option><option value="Pro">Pro · RM99/bulan (akan datang)</option></select>
       </label>
       <label class="field" for="c-tables">Bilangan meja<input id="c-tables" type="number" min="1" max="200" value="10"></label>
       <label class="field" for="c-way">Cara terima
         <select id="c-way"><option value="pos">Pos</option><option value="pasang">Pemasangan (Kota Bharu)</option></select>
       </label>
-      <div class="btns"><button class="btn btn-green" type="submit" id="c-go">Bayar &amp; pos</button></div>
-      <p class="total" aria-live="polite"><span>Jumlah mula</span><b id="c-total">RM119</b><span id="c-detail"></span></p>
+      <div class="btns"><button class="btn btn-green" type="submit" id="c-go">Tanya tempahan</button></div>
+      <p class="total" aria-live="polite"><span>Jumlah mula</span><b id="c-total">RM79</b><span id="c-detail"></span></p>
     </form>
   </div>
 </section>
@@ -439,8 +450,8 @@ footer .owner-link:hover { color: var(--green-deep) }
   <div class="wrap report">
     <div>
       <p class="eyebrow" style="color:#7fe0b5">Dah ada POS?</p>
-      <h2 id="pos-h" style="margin-top:12px;color:#fff">Bina Menu bukan POS kedua</h2>
-      <p class="lead" style="margin-top:16px;color:#c4cfe4">Bina Menu hanya hantar slip pesanan ikut nombor meja ke skrin kru. Tiada kira duit, tiada jualan, tiada stok. Kaunter dan POS anda kekal seperti biasa.</p>
+      <h2 id="pos-h" style="margin-top:12px;color:#fff">BinaMenu bukan POS kedua</h2>
+      <p class="lead" style="margin-top:16px;color:#c4cfe4">BinaMenu hanya hantar slip pesanan ikut nombor meja ke skrin kru. Tiada kira duit, tiada jualan, tiada stok. Kaunter dan POS anda kekal seperti biasa.</p>
     </div>
     <ul style="display:grid;gap:12px;padding:0;list-style:none;margin:0">
       <li style="background:var(--navy-2);border-radius:14px;padding:16px"><b>Pesanan masuk</b><br><span style="color:#c4cfe4">Kru nampak meja, item dan catatan seperti "kurang manis".</span></li>
@@ -453,13 +464,13 @@ footer .owner-link:hover { color: var(--green-deep) }
 <section aria-labelledby="lap-h">
   <div class="wrap report">
     <div>
-      <p class="eyebrow">Laporan penggunaan (Smart)</p>
+      <p class="eyebrow">Konsep laporan penggunaan (Smart · akan datang)</p>
       <h2 id="lap-h" style="margin-top:12px">Tahu apa yang berlaku di kedai, terus dalam WhatsApp</h2>
-      <p class="lead" style="margin-top:16px">Setiap minggu owner nampak berapa pesanan masuk melalui Bina Menu, item paling banyak dipesan dan waktu paling sibuk. Angka jualan kekal dalam POS anda.</p>
+      <p class="lead" style="margin-top:16px">Setiap minggu owner nampak berapa pesanan masuk melalui BinaMenu, item paling banyak dipesan dan waktu paling sibuk. Angka jualan kekal dalam POS anda.</p>
     </div>
     <div class="wa" aria-label="Contoh laporan mingguan">
       <div class="bubble">
-        <b>Laporan Bina Menu · Kafe Anda</b><br>
+        <b>Laporan BinaMenu · Kafe Anda</b><br>
         10–16 Nov<br><br>
         🧾 Pesanan: <b>412</b> (minggu lepas 365)<br>
         📱 Dari pelanggan 61% · pelayan 39%<br>
@@ -479,12 +490,12 @@ footer .owner-link:hover { color: var(--green-deep) }
     <div class="faq">
       <details><summary>Pelanggan perlu muat turun app?</summary><p>Tidak. Menu terbuka terus di pelayar telefon selepas tap atau imbas.</p></details>
       <details><summary>Semua telefon boleh tap sticker?</summary><p>Kebanyakan telefon Android dan iPhone XR ke atas boleh membaca NFC. Telefon lain boleh imbas QR pada sticker yang sama.</p></details>
-      <details><summary>Kedai saya dah ada POS. Nanti serabut tak?</summary><p>Tidak. Bina Menu tidak mengira duit atau merekod jualan. Ia hanya tunjuk pesanan ikut nombor meja di skrin kru; kru masukkan ke POS seperti biasa. Untuk kedai yang mahu menu digital sahaja, pilih Lite.</p></details>
+      <details><summary>Kedai saya dah ada POS. Nanti serabut tak?</summary><p>Tidak. BinaMenu tidak mengira duit atau merekod jualan. Ia hanya tunjuk pesanan ikut nombor meja di skrin kru; kru masukkan ke POS seperti biasa. Untuk kedai yang mahu menu digital sahaja, pilih Lite.</p></details>
       <details><summary>Kedai perlu beli peralatan khas?</summary><p>Tidak. Skrin kru dibuka pada tablet atau telefon yang kedai sudah ada.</p></details>
       <details><summary>Pelanggan saya lebih suka panggil pelayan. Masih berguna?</summary><p>Ya. Dengan mod pelayan dalam pelan Smart, kru ambil order guna telefon dan pesanan tetap masuk ke skrin kru ikut nombor meja.</p></details>
       <details><summary>Siapa yang isi menu?</summary><p>Staf kedai, melalui halaman admin yang mudah. Harga, gambar dan item habis boleh dikemas kini bila-bila masa.</p></details>
       <details><summary>Boleh pasangkan untuk saya?</summary><p>Boleh, untuk kedai di sekitar Kota Bharu. Caj pemasangan ikut jarak; hubungi kami melalui WhatsApp untuk sebut harga. Di luar Kota Bharu, kit dipos bersama video panduan.</p></details>
-      <details><summary>Pelanggan bayar macam mana?</summary><p>Di kaunter seperti biasa. Bina Menu belum menerima bayaran dalam talian.</p></details>
+      <details><summary>Pelanggan bayar macam mana?</summary><p>Bayaran terus kepada restoran. Smart: bayar di kaunter. Pro (akan datang): bayar semasa pickup atau DuitNow QR manual jika diaktifkan. Tiada payment gateway pesanan restoran.</p></details>
       <details><summary>Boleh naik taraf dari Lite ke Smart?</summary><p>Boleh. Sticker yang sama terus digunakan, tak perlu tukar sticker.</p></details>
       <details><summary>Meja saya besi atau kaca. Boleh guna?</summary><p>Tag NFC biasa kurang berkesan di atas permukaan besi. Beritahu kami jenis meja anda sebelum tempah supaya kami boleh cadangkan cara pemasangan yang sesuai.</p></details>
     </div>
@@ -511,7 +522,7 @@ footer .owner-link:hover { color: var(--green-deep) }
         <label class="field" for="f-tables">Bilangan meja<input id="f-tables" type="number" min="1" max="200" value="12"></label>
       </div>
       <label class="field" for="f-plan">Pelan diminati
-        <select id="f-plan"><option>Smart</option><option>Lite</option><option>Belum pasti</option></select>
+        <select id="f-plan"><option>Lite</option><option>Smart</option><option>Pro</option><option>Belum pasti</option></select>
       </label>
       <button class="btn btn-green" type="submit">Hantar melalui WhatsApp</button>
       <p class="note" id="lead-note">Butang ini membuka WhatsApp dengan mesej yang sudah diisi.</p>
@@ -521,8 +532,8 @@ footer .owner-link:hover { color: var(--green-deep) }
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Bina Menu · Dimiliki oleh <a href="https://binalab.my" target="_blank" rel="noopener" class="owner-link">BinaLab</a> (ROI Resources)</span>
-    <span>binamenu.binalab.my</span>
+    <span>© 2026 BinaMenu · Dimiliki oleh <a href="https://binalab.my" target="_blank" rel="noopener" class="owner-link">BinaLab</a> (ROI Resources)</span>
+    <span>binamenu.com</span>
   </div>
 </footer>
 
@@ -531,7 +542,7 @@ footer .owner-link:hover { color: var(--green-deep) }
 const WHATSAPP_NUMBER = "601116196474";
 // TETAPAN: Stripe Payment Link bagi setiap pelan (langganan + kit). Kosong = hantar ke WhatsApp.
 const STRIPE_LINKS = { Lite: "", Smart: "" };
-const PRICE = { Lite: 29, Smart: 69 }, SET = 5, MIN_SETS = 1;
+const PRICE = { Lite: 29, Smart: 69, Pro: 99 }, SET = 5, MIN_SETS = 1;
 const wa = (msg) => WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}` : "";
 
 // ---------- Corak QR contoh pada pratonton sticker (bukan QR sebenar) ----------
@@ -559,7 +570,7 @@ function calc() {
   const total = PRICE[plan] + sets * SET;
   $("c-total").textContent = "RM" + total;
   $("c-detail").textContent = `RM${PRICE[plan]} bulan pertama + ${sets} sticker × RM${SET}` + (way === "pos" ? " · pos dikira semasa bayar" : " · caj pemasangan ikut jarak") + ` · kemudian RM${PRICE[plan]}/bulan`;
-  $("c-go").textContent = way === "pos" ? "Bayar & pos" : "Minta sebut harga pemasangan";
+  $("c-go").textContent = way === "pos" ? "Tanya tempahan" : "Minta sebut harga pemasangan";
   return { plan, way, tables, sets, total };
 }
 ["c-plan", "c-tables", "c-way"].forEach((id) => $(id).addEventListener("input", calc));
@@ -567,8 +578,8 @@ calc();
 $("calc").addEventListener("submit", (e) => {
   e.preventDefault();
   const c = calc();
-  if (c.way === "pos" && STRIPE_LINKS[c.plan]) { window.location.href = STRIPE_LINKS[c.plan]; return; }
-  const link = wa([c.way === "pos" ? "Salam, saya nak langgan Bina Menu (pos)." : "Salam, saya nak minta sebut harga pemasangan Bina Menu di Kota Bharu.",
+  if (c.plan === "Lite" && c.way === "pos" && STRIPE_LINKS[c.plan]) { window.location.href = STRIPE_LINKS[c.plan]; return; }
+  const link = wa([c.way === "pos" ? "Salam, saya nak langgan BinaMenu (pos)." : "Salam, saya nak minta sebut harga pemasangan BinaMenu di Kota Bharu.",
     `Pelan: ${c.plan}`, `Bilangan meja: ${c.tables} (${c.sets} sticker)`, `Jumlah mula: RM${c.total}`].join("\n"));
   if (link) window.location.href = link; else $("c-detail").textContent = "Nombor WhatsApp belum ditetapkan pada laman ini.";
 });
@@ -580,7 +591,7 @@ document.querySelectorAll("[data-plan]").forEach((a) => a.addEventListener("clic
 $("lead").addEventListener("submit", (e) => {
   e.preventDefault();
   const msg = [
-    "Salam, saya nak tempah demo Bina Menu.",
+    "Salam, saya nak tempah demo BinaMenu.",
     `Nama: ${$("f-name").value}`, `Kedai: ${$("f-shop").value}`, `Bandar: ${$("f-city").value}`,
     `Bilangan meja: ${$("f-tables").value}`, `Pelan diminati: ${$("f-plan").value}`,
   ].join("\n");

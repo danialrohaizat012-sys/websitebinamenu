@@ -236,7 +236,7 @@ body{font-size:16px;line-height:1.6}.wrap{padding-right:max(18px,env(safe-area-i
 </style><style>.addon-grid .opt{display:flex;flex-direction:column}.addon-price{font-size:13px;font-weight:600;color:var(--green-deep);margin-top:auto}.addon-toggle[aria-pressed=true]{background:var(--green-soft);color:var(--green-deep);box-shadow:inset 0 0 0 1px var(--green)}.addon-actions{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}.addon-actions p{flex-basis:100%;color:var(--muted)}.order-addons{grid-column:1/-1;border-top:1px solid #ffffff30;padding-top:14px;display:grid;gap:6px;font-size:14px}.order-addons a{color:#a7e5be}.order-addons small{color:#dce4f2}.order-addons small[hidden]{display:none}@media(max-width:760px){.addon-actions .btn{width:100%;white-space:normal;line-height:1.4}.addon-toggle{min-height:48px}.addon-grid .btn{white-space:normal;line-height:1.3}}</style><style>.brand b,.brand b em{font-style:normal}.brand img{object-fit:contain}</style>
 <style>
 .hero{background:var(--green-soft)}.hero h1{font-size:clamp(48px,7vw,82px);line-height:.99;letter-spacing:-.065em}.hero .lead{max-width:43ch}.hero .demo{background:#fff;border:0;border-radius:32px;min-height:490px}.hero .phone{width:min(300px,100%);background:#111827}.hero .screen{height:450px}.demo-tabs{display:flex;gap:5px;margin-top:12px}.demo-tabs button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:20px;padding:7px 10px;font:600 11px Inter,sans-serif;cursor:pointer}.demo-tabs button[aria-pressed=true]{background:#F44319;color:white;border-color:#F44319}.mi .pic{font-size:25px;background:#FFF5ED}.mi{padding-block:15px}.pain{background:#111827}.pain .item{background:#293241;border-radius:20px}.step{border:0;background:#FFF5ED;border-radius:22px;padding:30px}.step h3{font-size:34px;color:#F44319;letter-spacing:-.05em}.step .n{background:#fff}.btn{border-radius:999px}.panel,.preview,.plan,details{border-radius:18px}.sticker-sec{background:#FFF5ED}.nav .brand b{font-style:normal}.btn-green{background:#C52D0B}.btn-green:hover{background:#A92308}#try-menu{scroll-margin-top:90px}.plan .tag{white-space:normal}@media(max-width:600px){.hero h1{font-size:clamp(42px,11vw,60px)}.hero .wrap{gap:24px}.hero .demo{padding:35px 10px 18px;min-height:0}.hero .screen{height:450px}.nav .brand small{display:none}.nav .wrap{gap:8px}.hero-cta .btn{font-size:14px}.demo .label{display:block;font-size:10px}}
-</style></head>
+</style><style>.demo-controls{margin:10px 0}.demo-controls button{font:600 11px Inter,sans-serif;border:1px solid #F44319;border-radius:12px;background:#FFF5ED;color:#9e260a;padding:7px 10px;cursor:pointer}.sold-demo .mi:first-child{opacity:.55}.sold-demo .mi:first-child:after{content:"Habis";color:#9e260a;font-size:10px;font-weight:700}.hero .crew{display:none!important}.hero .screen{height:auto;min-height:420px}.hero .demo{min-height:0}.demo-tabs button:focus-visible,.demo-controls button:focus-visible{outline:3px solid #111827;outline-offset:2px}</style></head>
 <body>
 
 <nav class="nav" aria-label="Utama">
@@ -275,7 +275,7 @@ body{font-size:16px;line-height:1.6}.wrap{padding-right:max(18px,env(safe-area-i
       <span class="label">Demo interaktif · Lite</span>
       <div class="phone">
         <div class="screen">
-          <div class="screen-top"><small>Demo menu · bukan kedai sebenar</small><b id="demo-name">Warung Kita</b><div class="demo-tabs" aria-label="Jenis kedai"><button type="button" data-demo="warung" aria-pressed="true">Warung</button><button type="button" data-demo="mamak" aria-pressed="false">Mamak</button><button type="button" data-demo="cafe" aria-pressed="false">Kafe</button></div></div><div id="demo-items">
+          <div class="screen-top"><small>Demo menu · bukan kedai sebenar</small><b id="demo-name">Warung Kita</b><div class="demo-tabs" aria-label="Jenis kedai"><button type="button" data-demo="warung" aria-pressed="true">Warung</button><button type="button" data-demo="mamak" aria-pressed="false">Mamak</button><button type="button" data-demo="cafe" aria-pressed="false">Kafe</button></div></div><div class="demo-controls"><button type="button" id="demo-sold" aria-pressed="false">Cuba tanda menu habis</button></div><div id="demo-items">
           <div class="mi"><span class="pic" aria-hidden="true">🍛</span><div><b>Nasi Lemak Ayam</b><span>RM12.90 · Tak nak timun</span></div><span class="qty">×1</span></div>
           <div class="mi"><span class="pic" aria-hidden="true">🧋</span><div><b>Teh Tarik</b><span>RM3.50 · Kurang manis</span></div><span class="qty">×2</span></div>
           <div class="mi"><span class="pic" aria-hidden="true">🍌</span><div><b>Pisang Goreng Cheese</b><span>RM7.90</span></div><span class="add">+</span></div>
@@ -307,7 +307,7 @@ body{font-size:16px;line-height:1.6}.wrap{padding-right:max(18px,env(safe-area-i
     <p class="lead center" style="text-align:center;margin-top:14px">Kad PVC NFC petak 8 × 8 cm dengan reka bentuk standard BinaMenu dan tag NFC. Kad PVC NFC standard mempunyai QR unik dan nombor siri. Outlet dan meja dipadankan dalam sistem.</p>
     <div class="sticker-grid">
       <div class="preview">
-        <svg viewBox="0 0 800 800" role="img" aria-label="Ilustrasi kad PVC NFC petak 8 × 8 cm BinaMenu" style="max-width:320px;margin:auto;display:block"><rect width="800" height="800" rx="30" fill="#F44319"/><text x="400" y="100" text-anchor="middle" fill="white" font-size="58" font-weight="700">BinaMenu</text><text x="400" y="180" text-anchor="middle" fill="white" font-size="42">Tap atau imbas</text><g fill="none" stroke="white" stroke-width="12" stroke-linecap="round"><path d="M360 220q50 45 0 90M390 200q85 65 0 130M425 180q120 85 0 170"/></g><rect x="200" y="370" width="400" height="300" rx="12" fill="white"/><g id="qr-sample" fill="#12372a" transform="translate(-340 320)"></g><text x="400" y="730" text-anchor="middle" fill="white" font-size="32">BM-000031</text><text x="400" y="775" text-anchor="middle" fill="white" font-size="22">8 × 8 cm · Ilustrasi</text></svg>
+        <svg viewBox="0 0 800 800" role="img" aria-label="Ilustrasi kad PVC NFC petak 8 × 8 cm BinaMenu" style="max-width:320px;margin:auto;display:block"><rect width="800" height="800" rx="30" fill="#F44319"/><text x="400" y="100" text-anchor="middle" fill="white" font-size="58" font-weight="700">BinaMenu</text><text x="400" y="180" text-anchor="middle" fill="white" font-size="42">Tap atau imbas</text><g fill="none" stroke="white" stroke-width="12" stroke-linecap="round"><path d="M360 220q50 45 0 90M390 200q85 65 0 130M425 180q120 85 0 170"/></g><rect x="200" y="370" width="400" height="300" rx="12" fill="white"/><g id="qr-sample" fill="#111827" transform="translate(-340 320)"></g><text x="400" y="730" text-anchor="middle" fill="white" font-size="32">BM-000031</text><text x="400" y="775" text-anchor="middle" fill="white" font-size="22">8 × 8 cm · Ilustrasi</text></svg>
         <div class="layers" aria-label="Susunan pemasangan"><span>Kad PVC bercetak</span>→<span>Tag NFC di belakang</span>→<span>Permukaan meja atau kaunter</span></div>
       </div>
       <div class="panel">
@@ -332,7 +332,7 @@ body{font-size:16px;line-height:1.6}.wrap{padding-right:max(18px,env(safe-area-i
     <h2 id="harga-h" style="text-align:center;margin-top:12px">Satu harga bulanan bagi setiap outlet</h2>
     <p class="lead center" style="margin-top:14px">Lite ialah fokus pelancaran pertama. Smart dan Pro dalam perancangan. Harga indikatif, tertakluk kepada pengesahan.</p>
     <div class="plans">
-      <article class="plan">
+      <article class="plan hot"><span class="tag">FOKUS PELANCARAN</span>
         <h3>Lite</h3>
         <p class="for">Untuk kedai yang hanya mahu menu digital.</p>
         <div class="price"><b>RM29</b><span>/bulan</span></div>
@@ -346,7 +346,7 @@ body{font-size:16px;line-height:1.6}.wrap{padding-right:max(18px,env(safe-area-i
         </ul>
         <a class="btn btn-ghost" href="#mula" data-plan="Lite">Minat Lite</a>
       </article>
-      <article class="plan hot">
+      <article class="plan">
         <span class="tag">AKAN DATANG</span>
         <h3>Smart</h3>
         <p class="for">Untuk kedai yang ambil order di meja dan sesak waktu puncak.</p>
@@ -424,9 +424,9 @@ body{font-size:16px;line-height:1.6}.wrap{padding-right:max(18px,env(safe-area-i
       <details><summary>Wajib beli kad NFC?</summary><p>Tidak. Kad PVC NFC berharga RM20 sekeping, tanpa minimum pembelian. Kad boleh digunakan semula apabila menaik taraf pakej.</p></details>
       <details><summary>Pelanggan perlu muat turun app?</summary><p>Tidak. Menu terbuka terus di pelayar telefon selepas tap atau imbas.</p></details>
       <details><summary>Semua telefon boleh tap kad NFC?</summary><p>Kebanyakan telefon Android dan iPhone XR ke atas boleh membaca NFC. Telefon lain boleh imbas QR pada kad PVC NFC yang sama.</p></details>
-      <details><summary>Kedai saya dah ada POS. Nanti serabut tak?</summary><p>Tidak. BinaMenu tidak mengira duit atau merekod jualan. Ia hanya tunjuk pesanan ikut nombor meja di skrin kru; kru masukkan ke POS seperti biasa. Untuk kedai yang mahu menu digital sahaja, pilih Lite.</p></details>
+      <details><summary>Kedai saya dah ada POS. Nanti serabut tak?</summary><p>Tidak. Lite ialah menu digital dan tidak memerlukan pertukaran POS. Pesanan meja Smart dan Pro serta integrasi BinaPOS masih dalam perancangan.</p></details>
       <details><summary>Kedai perlu beli peralatan khas?</summary><p>Tidak. Skrin kru dibuka pada tablet atau telefon yang kedai sudah ada.</p></details>
-      <details><summary>Pelanggan saya lebih suka panggil pelayan. Masih berguna?</summary><p>Ya. Dengan mod pelayan dalam pelan Smart, kru ambil order guna telefon dan pesanan tetap masuk ke skrin kru ikut nombor meja.</p></details>
+      <details><summary>Pelanggan saya lebih suka panggil pelayan. Masih berguna?</summary><p>Mod pelayan dirancang untuk pelan Smart. Apabila dilancarkan,, kru ambil order guna telefon dan pesanan tetap masuk ke skrin kru ikut nombor meja.</p></details>
       <details><summary>Siapa yang isi menu?</summary><p>Staf kedai, melalui halaman admin yang mudah. Harga, gambar dan item habis boleh dikemas kini bila-bila masa.</p></details>
       <details><summary>Boleh pasangkan untuk saya?</summary><p>Boleh, untuk kedai di sekitar Kota Bharu. Caj pemasangan ikut jarak; hubungi kami melalui WhatsApp untuk sebut harga. Di luar Kota Bharu, kit dipos bersama video panduan.</p></details>
       <details><summary>Pelanggan bayar macam mana?</summary><p>Bayaran terus kepada restoran. Smart: bayar di kaunter. Pro (akan datang): bayar semasa pickup atau DuitNow QR manual jika diaktifkan. Tiada payment gateway pesanan restoran.</p></details>
@@ -467,7 +467,7 @@ body{font-size:16px;line-height:1.6}.wrap{padding-right:max(18px,env(safe-area-i
 <footer>
   <div class="wrap">
     <span>© 2026 BinaMenu · Dimiliki oleh <a href="https://binalab.my" target="_blank" rel="noopener" class="owner-link">BinaLab</a> (ROI Resources)</span>
-    <span>binamenu.com</span>
+    <span>Tap. Scan. Explore. · <a href="#harga">Harga</a> · <a href="#soalan">FAQ</a> · <a href="#hubungi">Hubungi kami</a></span>
   </div>
 </footer>
 
@@ -481,7 +481,7 @@ const wa = (msg) => WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${e
 // ---------- Corak QR contoh pada pratonton kad PVC NFC (bukan QR sebenar) ----------
 const $ = (id) => document.getElementById(id);
 (function sampleQr() {
-  const n = 21, size = 220, c = size / n, x0 = 578, y0 = 64; let d = "", seed = 7;
+  const n = 21, size = 220, c = size / n, x0 = 630, y0 = 90; let d = "", seed = 7;
   const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   const finder = (r, k) => r >= 0 && r < 7 && k >= 0 && k < 7;
   for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) {
@@ -499,8 +499,8 @@ const $ = (id) => document.getElementById(id);
 const selectedAddons = new Set();
 function renderAddons(){
  const on=selectedAddons.has("BinaPOS");
- document.querySelectorAll("[data-addon]").forEach(b=>{b.setAttribute("aria-pressed",String(on));b.textContent=on?"✓ Minat direkodkan · Buang":"+ Nyatakan minat"});
- $("addon-count").textContent=on?"Minat BinaPOS direkodkan.":"Belum ada add-on dipilih.";
+ document.querySelectorAll("[data-addon]").forEach(b=>{b.setAttribute("aria-pressed",String(on));b.textContent=on?"✓ Dipilih · Buang":"+ Nyatakan minat"});
+ $("addon-count").textContent=on?"BinaPOS dipilih untuk dihantar bersama mesej WhatsApp.":"Belum ada add-on dipilih.";
  $("order-addons-list").textContent=on?"BinaPOS RM50/bulan · akan datang":"Tiada add-on.";
  $("addon-quote-note").hidden=!on;
 }
@@ -512,14 +512,14 @@ function calc(){
  const total=PRICE[plan]+sets*SET;
  $("c-total").textContent="RM"+total;
  $("c-detail").textContent=`RM${PRICE[plan]} bulan pertama + ${sets} kad PVC NFC × RM${SET} · kemudian RM${PRICE[plan]}/bulan`+(way==="pos"?" · kos pos disahkan sebelum bayaran":" · caj pemasangan ikut jarak")+(selectedAddons.has("BinaPOS")?" · BinaPOS RM50/bulan apabila dilancarkan, tidak termasuk jumlah ini":"");
- $("c-go").textContent="Hantar ke WhatsApp";
+ $("c-go").textContent=plan==="Lite"?"Hantar tempahan ke WhatsApp":"Daftar minat melalui WhatsApp";
  return {plan,way,sets,total};
 }
 ["c-plan","c-tables","c-way"].forEach(id=>$(id).addEventListener("input",calc));
 calc();
 $("calc").addEventListener("submit",e=>{
  e.preventDefault();const c=calc();
- const link=wa([c.way==="pos"?"Salam, saya nak langgan BinaMenu (pos).":"Salam, saya nak minta sebut harga pemasangan BinaMenu di Kota Bharu.",`Pelan: ${c.plan}`,`Kad PVC NFC 8 × 8 cm: ${c.sets} unit`,`Anggaran jumlah: RM${c.total}`,...(selectedAddons.has("BinaPOS")?["Minat BinaPOS RM50/bulan/outlet apabila dilancarkan; belum untuk pembayaran."]:[]),...(c.plan!=="Lite"?["Saya berminat dengan pakej akan datang."]:[])].join("\n"));
+ const link=wa([c.plan!=="Lite"?"Salam, saya berminat dengan pelan BinaMenu yang akan datang.":c.way==="pos"?"Salam, saya nak langgan BinaMenu (pos).":"Salam, saya nak minta sebut harga pemasangan BinaMenu di Kota Bharu.",`Pelan: ${c.plan}`,`Kad PVC NFC 8 × 8 cm: ${c.sets} unit`,`Anggaran ${c.plan==="Lite"?"jumlah":"harga apabila dilancarkan"}: RM${c.total}`,...(selectedAddons.has("BinaPOS")?["Minat BinaPOS RM50/bulan/outlet apabila dilancarkan; belum untuk pembayaran."]:[]),...(c.plan!=="Lite"?["Saya berminat dengan pakej akan datang."]:[])].join("\n"));
  if(link)window.location.href=link;else $("c-detail").textContent="Nombor WhatsApp belum ditetapkan pada laman ini.";
 });
 
@@ -539,5 +539,5 @@ $("lead").addEventListener("submit", (e) => {
   window.location.href = link;
 });
 </script>
-<script>const menuToggle=document.querySelector('.mobile-nav-toggle');const siteNav=document.getElementById('site-nav');menuToggle.addEventListener('click',()=>{const open=siteNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open))});siteNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{siteNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false')}));</script><script>(()=>{const menus={warung:["Warung Kita",[["🍛","Nasi Lemak Ayam","RM12.90"],["☕","Teh Tarik","RM3.50"],["🍌","Pisang Goreng","RM5.00"],["🍜","Mee Goreng","RM7.50"]]],mamak:["Mamak Kita",[["🫓","Roti Canai","RM2.00"],["🍜","Mee Goreng Mamak","RM8.50"],["☕","Teh Tarik","RM2.50"],["🍚","Nasi Kandar","RM12.00"]]],cafe:["Kafe Kita",[["☕","Iced Latte","RM12.00"],["🥐","Croissant","RM9.00"],["🍰","Cheesecake","RM14.00"],["🍵","Matcha Latte","RM13.00"]]]};function show(key){const [name,items]=menus[key];document.getElementById("demo-name").textContent=name;document.getElementById("demo-items").innerHTML=items.map(([emoji,title,price])=>'<div class="mi"><span class="pic" aria-hidden="true">'+emoji+'</span><div><b>'+title+'</b><span>'+price+'</span></div></div>').join("");document.querySelectorAll("[data-demo]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.demo===key)))}document.querySelectorAll("[data-demo]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.demo)));show("warung")})();</script></body>
+<script>const menuToggle=document.querySelector('.mobile-nav-toggle');const siteNav=document.getElementById('site-nav');menuToggle.addEventListener('click',()=>{const open=siteNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open))});siteNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{siteNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false')}));</script><script>(()=>{const menus={warung:["Warung Kita",[["🍛","Nasi Lemak Ayam","RM12.90"],["☕","Teh Tarik","RM3.50"],["🍌","Pisang Goreng","RM5.00"],["🍜","Mee Goreng","RM7.50"]]],mamak:["Mamak Kita",[["🫓","Roti Canai","RM2.00"],["🍜","Mee Goreng Mamak","RM8.50"],["☕","Teh Tarik","RM2.50"],["🍚","Nasi Kandar","RM12.00"]]],cafe:["Kafe Kita",[["☕","Iced Latte","RM12.00"],["🥐","Croissant","RM9.00"],["🍰","Cheesecake","RM14.00"],["🍵","Matcha Latte","RM13.00"]]]};function show(key){const [name,items]=menus[key];document.getElementById("demo-name").textContent=name;document.getElementById("demo-items").innerHTML=items.map(([emoji,title,price])=>'<div class="mi"><span class="pic" aria-hidden="true">'+emoji+'</span><div><b>'+title+'</b><span>'+price+'</span></div></div>').join("");document.querySelectorAll("[data-demo]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.demo===key)))}document.querySelectorAll("[data-demo]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.demo)));show("warung");const sold=document.getElementById("demo-sold");sold.addEventListener("click",()=>{const on=sold.getAttribute("aria-pressed")!=="true";sold.setAttribute("aria-pressed",String(on));sold.textContent=on?"Pulihkan menu":"Cuba tanda menu habis";document.getElementById("demo-items").classList.toggle("sold-demo",on)});})();</script></body>
 </html>

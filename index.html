@@ -411,11 +411,7 @@ body{font-size:16px;line-height:1.6}.wrap{padding-right:max(18px,env(safe-area-i
       <div class="order-addons"><b>Add-on dipilih</b><div id="order-addons-list">Tiada add-on.</div><a href="#addons">Pilih atau ubah add-on</a><small id="addon-quote-note" hidden>BinaPOS menambah RM50 kepada langganan bulanan.</small></div><div class="btns"><button class="btn btn-green" type="submit" id="c-go">Teruskan ke pembayaran</button></div>
       <div class="cost-breakdown"><div>Langganan bulanan <b id="monthly-total">RM29/bulan</b></div><div>Kad NFC · sekali bayar <b id="hardware-total">RM20</b></div></div><p class="total" aria-live="polite"><span>Jumlah bulan pertama (anggaran)</span><b id="c-total">RM49</b><span id="c-detail"></span></p>
     </form>
-<div id="payment" hidden tabindex="-1" aria-labelledby="payment-title">
-<div class="pay-head"><p class="eyebrow">Pembayaran · 1 outlet</p><h2 id="payment-title">Satu langkah lagi.</h2><p>Semak tempahan anda sebelum membuat pindahan bank.</p></div>
-<div class="pay-grid"><div class="pay-summary"><h3>Ringkasan tempahan</h3><p id="pay-plan"></p><p id="pay-cards"></p><p id="pay-monthly"></p><p id="pay-ref"></p><div class="pay-amount"><small>Jumlah asas bulan pertama</small><strong id="pay-total"></strong></div><p class="note" id="pay-note"></p><a class="btn btn-green" id="pay-confirm" target="_blank" rel="noopener">Sahkan tempahan melalui WhatsApp</a></div>
-<div class="pay-transfer"><div class="bank-card"><div class="bank-top"><strong class="ocbc-word">OCBC</strong><span>OCBC | business<br>Bank transfer</span></div><small>ACCOUNT NUMBER</small><div class="bank-number"><strong>7551073974</strong><button type="button" id="copy-bank">Copy</button></div><small>ACCOUNT HOLDER</small><b>ROI RESOURCES</b><p>Official BinaMenu payment account · DuitNow / Bank transfer</p></div><p class="note">Buat bayaran hanya selepas jumlah akhir disahkan oleh BinaMenu. Selepas pindahan, hantar bukti pembayaran melalui WhatsApp. Kami akan menyemak transaksi bank sebelum mengaktifkan langganan.</p><a class="btn btn-ghost" id="pay-receipt" target="_blank" rel="noopener">Hantar bukti melalui WhatsApp</a><p id="copy-status" role="status" class="note"></p></div></div>
-</div></div></section>
+</div></section>
 <section id="soalan" style="background:var(--soft)" aria-labelledby="faq-h">
   <div class="wrap">
     <p class="eyebrow" style="text-align:center">Soalan lazim</p>
@@ -509,33 +505,18 @@ function renderAddons(){
 document.querySelectorAll("[data-addon]").forEach(b=>b.addEventListener("click",()=>{if(selectedAddons.has("BinaPOS"))selectedAddons.delete("BinaPOS");else selectedAddons.add("BinaPOS");renderAddons();calc()}));
 $("addon-only").addEventListener("click",()=>{window.location.href=wa("Salam, saya pelanggan BinaMenu sedia ada dan ingin menambah BinaPOS.")});
 function calc(){
- if($("payment"))$("payment").hidden=true;
+ 
  const plan=$("c-plan").value,way=$("c-way").value;
  const sets=Math.max(0,Math.min(200,parseInt($("c-tables").value,10)||0));
  const monthly=PRICE[plan]+(selectedAddons.has("BinaPOS")?50:0); const total=monthly+sets*SET; $("monthly-total").textContent="RM"+monthly+"/bulan"; $("hardware-total").textContent="RM"+(sets*SET);
  $("c-total").textContent="RM"+total;
- $("c-detail").textContent=`RM${monthly} bulan pertama + ${sets} kad PVC NFC × RM${SET} · kemudian RM${monthly}/bulan`+(way==="pos"?" · kos pos disahkan sebelum bayaran":" · caj pemasangan ikut jarak")+(selectedAddons.has("BinaPOS")?" · termasuk BinaPOS RM50/bulan":"");
- $("c-go").textContent="Hantar tempahan ke WhatsApp";
+ $("c-detail").textContent=`RM${monthly} bulan pertama + ${sets} kad PVC NFC × RM${SET} · kemudian RM${monthly}/bulan`+(way==="pos"?" · kos pos dikira di checkout":" · pemasangan melalui sebut harga")+(selectedAddons.has("BinaPOS")?" · termasuk BinaPOS RM50/bulan":"");
+ $("c-go").textContent="Teruskan ke checkout";
  return {plan,way,sets,total,monthly};
 }
 ["c-plan","c-tables","c-way"].forEach(id=>$(id).addEventListener("input",calc));
 calc();
-$("calc").addEventListener("submit",e=>{
- e.preventDefault();const c=calc();
- const ref="BM-"+crypto.getRandomValues(new Uint32Array(2)).join("-");
- const msg=["Salam, saya nak langgan BinaMenu.", "Rujukan: "+ref,"Pelan: "+c.plan,"Outlet: 1","Kad PVC NFC: "+c.sets,"Langganan: RM"+c.monthly+"/bulan","Jumlah asas: RM"+c.total,"Cara terima: "+c.way,"Mohon sahkan jumlah akhir sebelum bayaran."].join("\n");
- $("pay-plan").textContent=c.plan+" · 1 outlet"+(selectedAddons.has("BinaPOS")?" + BinaPOS":"");
- $("pay-cards").textContent=c.sets+" kad PVC NFC × RM20";
- $("pay-monthly").textContent="Langganan seterusnya: RM"+c.monthly+"/bulan";
- $("pay-ref").textContent="Rujukan sementara: "+ref;
- $("pay-total").textContent="RM"+c.total.toFixed(2);
- $("pay-note").textContent=c.sets===0?"Tiada kad dipilih. Sahkan jumlah akhir dahulu.":"Kos penghantaran atau pemasangan belum termasuk. Sahkan jumlah akhir dahulu.";
- $("pay-confirm").href=wa(msg);
- $("pay-receipt").href=wa("Salam, saya ingin menghantar bukti pembayaran BinaMenu. Rujukan: "+ref+" (sila lampirkan resit selepas mesej ini).");
- $("payment").hidden=false;$("payment").focus();$("payment").scrollIntoView({block:"start"});
-});
-
-$("copy-bank").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("7551073974");$("copy-status").textContent="Nombor akaun disalin."}catch{$("copy-status").textContent="Sila salin nombor akaun secara manual."}});
+$("calc").addEventListener("submit",e=>{e.preventDefault();const c=calc();location.href="/checkout.html?"+new URLSearchParams({plan:c.plan,qty:String(c.sets),pos:selectedAddons.has("BinaPOS")?"1":"0",way:c.way}).toString()});
 document.querySelectorAll("[data-plan]").forEach((a) => a.addEventListener("click", () => {
   $("f-plan").value = a.dataset.plan;
   if (a.dataset.plan in PRICE) { $("c-plan").value = a.dataset.plan; calc(); }

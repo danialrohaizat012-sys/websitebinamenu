@@ -426,9 +426,9 @@ body{font-size:16px;line-height:1.6}.wrap{padding-right:max(18px,env(safe-area-i
       <details><summary>Wajib beli kad NFC?</summary><p>Tidak. Kad PVC NFC berharga RM20 sekeping, tanpa minimum pembelian. Kad boleh digunakan semula apabila menaik taraf pakej.</p></details>
       <details><summary>Pelanggan perlu muat turun app?</summary><p>Tidak. Menu terbuka terus di pelayar telefon selepas tap atau imbas.</p></details>
       <details><summary>Semua telefon boleh tap kad NFC?</summary><p>Kebanyakan telefon Android dan iPhone XR ke atas boleh membaca NFC. Telefon lain boleh imbas QR pada kad PVC NFC yang sama.</p></details>
-      <details><summary>Kedai saya dah ada POS. Nanti serabut tak?</summary><p>Tidak. Lite ialah menu digital dan tidak memerlukan pertukaran POS. Pesanan meja Smart dan Pro serta integrasi BinaPOS masih dalam perancangan.</p></details>
+      <details><summary>Kedai saya dah ada POS. Nanti serabut tak?</summary><p>Tidak. Lite ialah menu digital dan tidak memerlukan pertukaran POS. Smart dan Pro menyokong pesanan meja. BinaPOS ialah add-on pilihan.</p></details>
       <details><summary>Kedai perlu beli peralatan khas?</summary><p>Tidak. Skrin kru dibuka pada tablet atau telefon yang kedai sudah ada.</p></details>
-      <details><summary>Pelanggan saya lebih suka panggil pelayan. Masih berguna?</summary><p>Mod pelayan dirancang untuk pelan Smart. Apabila dilancarkan,, kru ambil order guna telefon dan pesanan tetap masuk ke skrin kru ikut nombor meja.</p></details>
+      <details><summary>Pelanggan saya lebih suka panggil pelayan. Masih berguna?</summary><p>Dengan mod pelayan dalam Smart dan Pro, kru ambil order guna telefon dan pesanan tetap masuk ke skrin kru ikut nombor meja.</p></details>
       <details><summary>Siapa yang isi menu?</summary><p>Staf kedai, melalui halaman admin yang mudah. Harga, gambar dan item habis boleh dikemas kini bila-bila masa.</p></details>
       <details><summary>Boleh pasangkan untuk saya?</summary><p>Boleh, untuk kedai di sekitar Kota Bharu. Caj pemasangan ikut jarak; hubungi kami melalui WhatsApp untuk sebut harga. Di luar Kota Bharu, kit dipos bersama video panduan.</p></details>
       <details><summary>Pelanggan bayar macam mana?</summary><p>Bayaran terus kepada restoran. Smart: bayar di kaunter. Pro: bayar semasa pickup atau DuitNow QR manual jika diaktifkan. Tiada payment gateway pesanan restoran.</p></details>
@@ -502,7 +502,7 @@ const selectedAddons = new Set();
 function renderAddons(){
  const on=selectedAddons.has("BinaPOS");
  document.querySelectorAll("[data-addon]").forEach(b=>{b.setAttribute("aria-pressed",String(on));b.textContent=on?"✓ Dipilih · Buang":"+ Nyatakan minat"});
- $("addon-count").textContent=on?"BinaPOS dipilih untuk dihantar bersama mesej WhatsApp.":"Belum ada add-on dipilih.";
+ $("addon-count").textContent=on?"BinaPOS ditambah kepada anggaran langganan.":"Belum ada add-on dipilih.";
  $("order-addons-list").textContent=on?"BinaPOS RM50/bulan":"Tiada add-on.";
  $("addon-quote-note").hidden=!on;
 }
@@ -511,17 +511,17 @@ $("addon-only").addEventListener("click",()=>{window.location.href=wa("Salam, sa
 function calc(){
  const plan=$("c-plan").value,way=$("c-way").value;
  const sets=Math.max(0,Math.min(200,parseInt($("c-tables").value,10)||0));
- const monthly=PRICE[plan]+(selectedAddons.has("BinaPOS")?50:0); const total=monthly+sets*SET; $("monthly-total").textContent="RM"+monthly+"/bulan"; $("hardware-total").textContent="RM"+sets*SET;
+ const monthly=PRICE[plan]+(selectedAddons.has("BinaPOS")?50:0); const total=monthly+sets*SET; $("monthly-total").textContent="RM"+monthly+"/bulan"; $("hardware-total").textContent="RM"+(sets*SET);
  $("c-total").textContent="RM"+total;
  $("c-detail").textContent=`RM${monthly} bulan pertama + ${sets} kad PVC NFC × RM${SET} · kemudian RM${monthly}/bulan`+(way==="pos"?" · kos pos disahkan sebelum bayaran":" · caj pemasangan ikut jarak")+(selectedAddons.has("BinaPOS")?" · termasuk BinaPOS RM50/bulan":"");
- $("c-go").textContent=plan==="Lite"?"Hantar tempahan ke WhatsApp":"Daftar minat melalui WhatsApp";
+ $("c-go").textContent="Hantar tempahan ke WhatsApp";
  return {plan,way,sets,total};
 }
 ["c-plan","c-tables","c-way"].forEach(id=>$(id).addEventListener("input",calc));
 calc();
 $("calc").addEventListener("submit",e=>{
  e.preventDefault();const c=calc();
- const link=wa([c.plan!=="Lite"?"Salam, saya berminat dengan pelan BinaMenu yang akan datang.":c.way==="pos"?"Salam, saya nak langgan BinaMenu (pos).":"Salam, saya nak minta sebut harga pemasangan BinaMenu di Kota Bharu.",`Pelan: ${c.plan}`,`Kad PVC NFC 8 × 8 cm: ${c.sets} unit`,`Anggaran ${c.plan==="Lite"?"jumlah":"harga apabila dilancarkan"}: RM${c.total}`,...(selectedAddons.has("BinaPOS")?["Tambah BinaPOS RM50/bulan/outlet."]:[])].join("\n"));
+ const link=wa([c.way==="pos"?"Salam, saya nak langgan BinaMenu (pos).":"Salam, saya nak minta sebut harga pemasangan BinaMenu di Kota Bharu.",`Pelan: ${c.plan}`,`Kad PVC NFC 8 × 8 cm: ${c.sets} unit`,`Anggaran jumlah bulan pertama: RM${c.total}`,...(selectedAddons.has("BinaPOS")?["Tambah BinaPOS RM50/bulan/outlet."]:[])].join("\n"));
  if(link)window.location.href=link;else $("c-detail").textContent="Nombor WhatsApp belum ditetapkan pada laman ini.";
 });
 

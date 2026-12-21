@@ -6,13 +6,9 @@ Satu halaman statik (HTML + CSS + sedikit JavaScript). Tiada build, tiada pakej.
 
 1. Buka `index.html`, cari `WHATSAPP_NUMBER` dan isi nombor WhatsApp BinaLab (format `60123456789`).
    Borang demo dan semua butang "Tempah demo" menghantar pelanggan ke WhatsApp ini.
-2. Isi `STRIPE_LINKS` (Lite dan Smart) dengan Stripe Payment Link. Selagi kosong, butang
-   "Bayar & pos" menghantar pelanggan ke WhatsApp. Cadangan tetapan setiap Payment Link:
-   - Item 1: langganan bulanan pelan (RM29 Lite / RM69 Smart).
-   - Item 2: "Sticker meja NFC" RM5 sekali bayar, **kuantiti boleh diubah** (satu bagi setiap meja).
-   - Hidupkan **kumpul alamat penghantaran** dan tambah kadar pos.
-   - Tambah medan custom untuk nama kedai dan senarai meja.
-   Sahkan dengan Stripe bahawa langganan dan item sekali bayar boleh digabung dalam satu Payment Link untuk akaun anda.
+2. **Bayaran outlet kepada BinaLab:** Fasa semasa guna WhatsApp untuk sahkan tempahan dan kos penghantaran, kemudian pindahan bank manual. Jangan aktifkan checkout sebenar daripada dokumen ini.
+   - **BayarCash** ialah satu-satunya payment gateway untuk fasa akan datang, jika diperlukan. Kekalkan aliran manual sehingga akaun merchant, kaedah bayaran yang diperlukan, semakan status bayaran dan ujian hujung-ke-hujung disahkan. Jangan anggap caj berulang tersedia sebelum disahkan untuk akaun yang digunakan.
+   - **Bayaran pelanggan kepada restoran** bukan sebahagian daripada billing BinaLab. Tiada gateway untuk pesanan restoran: pembayaran terus kepada restoran, contohnya di kaunter, semasa pickup atau DuitNow QR manual jika diaktifkan.
 3. Tetapkan kadar caj pemasangan Kota Bharu (sekarang laman hanya sebut "ikut jarak").
 4. Tambah logo rasmi BinaLab jika mahu (sekarang hanya teks "Bina Menu oleh BinaLab").
 5. Pastikan fungsi yang disebut dalam pelan Smart (pesanan meja, mod pelayan, pilihan item,

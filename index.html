@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BinaMenu | Malaysia's simplest tap-to-menu solution</title>
+<title>BinaMenu | Menu digital NFC dan pesanan meja</title>
 <meta name="description" content="Menu digital dan sistem pesanan meja untuk restoran dan kafe. Kad PVC NFC + QR siap ikut nombor meja, pesanan terus ke skrin kru.">
 <meta property="og:title" content="BinaMenu oleh BinaLab">
 <meta property="og:description" content="Tap kad PVC NFC. Pesan dari meja. Kru terus terima pesanan.">
@@ -240,6 +240,13 @@ body{font-size:16px;line-height:1.6}.wrap{padding-right:max(18px,env(safe-area-i
 :root{--soft:#FFF5ED;--line:#e7e2de}.plans{gap:16px;border:0;background:transparent;overflow:visible;max-width:none}.plan,.plan.hot{border:1px solid var(--line);border-radius:24px;background:white;padding:24px}.plan+.plan{border:1px solid var(--line)}.plan:hover{border-color:#F44319}.plan .for{min-height:0}.plan .btn{margin-top:auto}.cost-breakdown{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}.cost-breakdown div{background:#293241;padding:16px;border-radius:14px;color:#dce4f2;font-size:13px}.cost-breakdown b{display:block;color:white;font-size:23px}.calc .btns,.order-addons{grid-column:1/-1}.calc .btns button{width:100%}.demo.menu-first{border-radius:32px}.demo-tabs button{min-height:36px}.hero .screen{height:auto;min-height:450px}.hero .phone{max-width:100%}.demo-tabs{flex-wrap:wrap}.step .n{color:#C52D0B}.nav-links a:hover{color:#C52D0B}.faq details{border-radius:16px}.brand-promise{font-size:15px}.hero .pilot{font-size:13px}.plan .price b{font-size:42px}@media(max-width:920px){.plans{max-width:520px}.plan{padding:22px}}@media(max-width:480px){.cost-breakdown{grid-template-columns:1fr}.calc{padding:18px}.nav .wrap{gap:6px}.nav .btn{min-height:44px}.hero .screen{min-height:410px}.hero .demo{padding-inline:8px}.hero .phone{width:100%;max-width:290px}}
 </style><style>#payment{margin-top:28px;padding:clamp(18px,4vw,36px);background:#FFF5ED;border-radius:24px;scroll-margin-top:90px}#payment[hidden]{display:none}.pay-head{margin-bottom:24px}.pay-head h2{margin:10px 0}.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.pay-summary,.pay-transfer{min-width:0;display:grid;gap:12px;align-content:start;background:white;border-radius:18px;padding:20px}.pay-amount{border-top:1px solid #e7e2de;padding-top:14px}.pay-amount strong{display:block;font-size:36px;color:#111827}.bank-card{background:#111827;color:white;border-radius:20px;padding:24px;display:grid;gap:12px}.bank-top,.bank-number{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.bank-top span,.bank-card small{color:#FFB39E;font-size:11px;letter-spacing:.06em}.bank-number strong{font-size:clamp(22px,4vw,30px);font-variant-numeric:tabular-nums}.bank-number button{background:white;color:#111827;border:0;border-radius:8px;padding:10px;min-height:44px;cursor:pointer}.bank-card p{font-size:11px;color:#dce4f2;margin-top:8px}.pay-summary .btn,.pay-transfer .btn{line-height:1.4;text-align:center}@media(max-width:760px){.pay-grid{grid-template-columns:1fr}.pay-summary,.pay-transfer{padding:16px}.bank-card{padding:18px}}</style><style>
 .bank-card{position:relative;overflow:hidden;background:#fff;color:#171717;border:1px solid #ddd9d5;border-radius:18px;box-shadow:0 10px 24px #11182712;padding:clamp(18px,4vw,28px);gap:14px;min-height:220px;aspect-ratio:1.586;align-content:space-between}.bank-card .bank-top{align-items:flex-start;margin-bottom:8px}.bank-card .ocbc-word{color:#c92329;font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.055em;line-height:1}.bank-card .bank-top span{color:#333;text-align:right;letter-spacing:0;font-size:12px;line-height:1.5}.bank-card small{color:#62646b;letter-spacing:.1em;font-size:10px}.bank-card .bank-number strong{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:clamp(22px,4vw,30px);font-weight:500;letter-spacing:.045em;color:#171717}.bank-card .bank-number button{background:#fff5ed;border:1px solid #eadbd3;color:#a82c14;font-weight:600}.bank-card>b{font-size:15px;letter-spacing:.08em}.bank-card p{color:#62646b;font-size:10px;margin:0}.bank-card::after{content:"";position:absolute;right:-35px;bottom:-55px;width:130px;height:130px;border:1px solid #c9232915;border-radius:50%;pointer-events:none}@media(max-width:400px){.bank-card{aspect-ratio:auto;min-height:220px;gap:10px}.bank-card .bank-number strong{font-size:22px}}
+</style><style>
+:focus-visible{outline:3px solid #176ea4;outline-offset:4px}
+section[id],#calc,#try-menu{scroll-margin-top:96px}
+.hero h1{font-size:clamp(2.45rem,5.1vw,4.9rem);line-height:1.06;text-wrap:balance}
+.hero .lead{max-width:49ch;line-height:1.6}
+@media(max-width:600px){input,select,textarea{font-size:16px!important}.hero-cta a{flex:1 1 135px;justify-content:center;text-align:center}.hero .lead{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{animation:none!important;transition:none!important}}
 </style></head>
 <body>
 
@@ -251,7 +258,7 @@ body{font-size:16px;line-height:1.6}.wrap{padding-right:max(18px,env(safe-area-i
       <a href="#sticker">Kad NFC</a>
       
       <a href="#harga">Harga</a>
-      <a href="#soalan">FAQ</a>
+      <a href="#soalan">FAQ</a><a href="https://app.binamenu.my/admin/login">Log masuk</a>
     </div>
     <a class="btn btn-green" href="#hubungi">Tempah demo</a>
   </div>
@@ -261,11 +268,11 @@ body{font-size:16px;line-height:1.6}.wrap{padding-right:max(18px,env(safe-area-i
   <div class="wrap">
     <div>
       <span class="pilot">Menu digital untuk setiap kedai makan</span>
-      <h1>Good food.<br><em>Better menus.</em></h1><p class="brand-promise">Malaysia’s simplest tap-to-menu solution.</p>
-      <p class="lead" style="font-weight:700;color:var(--green-deep)">Tap. Scan. Explore.</p>
-      <p class="lead">Dari warung ke kafe, bawa menu anda ke telefon pelanggan. Tap atau imbas, terus terokai.</p>
+      <h1>Imbas menu.<br><em>Pesan dari meja.</em></h1>
+      
+      <p class="lead">Pelanggan sentuh kad NFC atau imbas QR. Anda boleh kemas kini menu, tandakan hidangan habis dan terima pesanan di skrin kru.</p>
       <div class="hero-cta">
-        <a class="btn btn-green" href="#try-menu">Jom cuba menu ↗</a>
+        <a class="btn btn-green" href="#try-menu">Cuba menu demo</a>
         <a class="btn btn-ghost" href="#harga">Lihat harga</a>
       </div>
       <ul class="hero-points">
@@ -511,7 +518,7 @@ function calc(){
  const monthly=PRICE[plan]+(selectedAddons.has("BinaPOS")?50:0); const total=monthly+sets*SET; $("monthly-total").textContent="RM"+monthly+"/bulan"; $("hardware-total").textContent="RM"+(sets*SET);
  $("c-total").textContent="RM"+total;
  $("c-detail").textContent=`RM${monthly} bulan pertama + ${sets} kad PVC NFC × RM${SET} · kemudian RM${monthly}/bulan`+(way==="pos"?" · kos pos dikira di checkout":" · pemasangan melalui sebut harga")+(selectedAddons.has("BinaPOS")?" · termasuk BinaPOS RM50/bulan":"");
- $("c-go").textContent="Teruskan ke checkout";
+ $("c-go").textContent="Pratonton tempahan";
  return {plan,way,sets,total,monthly};
 }
 ["c-plan","c-tables","c-way"].forEach(id=>$(id).addEventListener("input",calc));
@@ -533,5 +540,5 @@ $("lead").addEventListener("submit", (e) => {
   window.location.href = link;
 });
 </script>
-<script>const menuToggle=document.querySelector('.mobile-nav-toggle');const siteNav=document.getElementById('site-nav');menuToggle.addEventListener('click',()=>{const open=siteNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open))});siteNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{siteNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false')}));</script><script>(()=>{const menus={warung:["Warung Kita",[["🍛","Nasi Lemak Ayam","RM12.90"],["☕","Teh Tarik","RM3.50"],["🍌","Pisang Goreng","RM5.00"],["🍜","Mee Goreng","RM7.50"]]],mamak:["Mamak Kita",[["🫓","Roti Canai","RM2.00"],["🍜","Mee Goreng Mamak","RM8.50"],["☕","Teh Tarik","RM2.50"],["🍚","Nasi Kandar","RM12.00"]]],cafe:["Kafe Kita",[["☕","Iced Latte","RM12.00"],["🥐","Croissant","RM9.00"],["🍰","Cheesecake","RM14.00"],["🍵","Matcha Latte","RM13.00"]]]};function show(key){const [name,items]=menus[key];document.getElementById("demo-name").textContent=name;document.getElementById("demo-items").innerHTML=items.map(([emoji,title,price])=>'<div class="mi"><span class="pic" aria-hidden="true">'+emoji+'</span><div><b>'+title+'</b><span>'+price+'</span></div></div>').join("");document.querySelectorAll("[data-demo]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.demo===key)))}document.querySelectorAll("[data-demo]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.demo)));show("warung");const sold=document.getElementById("demo-sold");sold.addEventListener("click",()=>{const on=sold.getAttribute("aria-pressed")!=="true";sold.setAttribute("aria-pressed",String(on));sold.textContent=on?"Pulihkan menu":"Cuba tanda menu habis";document.getElementById("demo-items").classList.toggle("sold-demo",on)});})();</script></body>
+<script>const menuToggle=document.querySelector('.mobile-nav-toggle');const siteNav=document.getElementById('site-nav');document.addEventListener('keydown',e=>{if(e.key==='Escape'&&siteNav.classList.contains('open')){menuToggle.click();menuToggle.focus()}});menuToggle.addEventListener('click',()=>{const open=siteNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open))});siteNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{siteNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false')}));</script><script>(()=>{const menus={warung:["Warung Kita",[["🍛","Nasi Lemak Ayam","RM12.90"],["☕","Teh Tarik","RM3.50"],["🍌","Pisang Goreng","RM5.00"],["🍜","Mee Goreng","RM7.50"]]],mamak:["Mamak Kita",[["🫓","Roti Canai","RM2.00"],["🍜","Mee Goreng Mamak","RM8.50"],["☕","Teh Tarik","RM2.50"],["🍚","Nasi Kandar","RM12.00"]]],cafe:["Kafe Kita",[["☕","Iced Latte","RM12.00"],["🥐","Croissant","RM9.00"],["🍰","Cheesecake","RM14.00"],["🍵","Matcha Latte","RM13.00"]]]};function show(key){const [name,items]=menus[key];document.getElementById("demo-name").textContent=name;document.getElementById("demo-items").innerHTML=items.map(([emoji,title,price])=>'<div class="mi"><span class="pic" aria-hidden="true">'+emoji+'</span><div><b>'+title+'</b><span>'+price+'</span></div></div>').join("");document.querySelectorAll("[data-demo]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.demo===key)))}document.querySelectorAll("[data-demo]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.demo)));show("warung");const sold=document.getElementById("demo-sold");sold.addEventListener("click",()=>{const on=sold.getAttribute("aria-pressed")!=="true";sold.setAttribute("aria-pressed",String(on));sold.textContent=on?"Pulihkan menu":"Cuba tanda menu habis";document.getElementById("demo-items").classList.toggle("sold-demo",on)});})();</script></body>
 </html>

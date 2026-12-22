@@ -8,7 +8,7 @@ const ref='BM'+body.id.replaceAll('-',''),row={ref,sen:60700};
 const origin='https://preview.example.com';
 function request(op,data=body){
   const res={code:200,setHeader(){},status(n){this.code=n;return this},end(){return this.code},send(){return this.code},json(v){return this.code===200?v:this.code}};
-  return handler({method:'POST',query:{op},headers:{origin,'content-type':'application/json'},body:data},res);
+  return handler({method:op==='status'?'GET':'POST',query:{op,ref},headers:{origin,'content-type':'application/json'},body:data},res);
 }
 test('server price and invalid options',()=>{
   assert.equal(quote(body),60700);
@@ -30,16 +30,22 @@ test('sandbox only, two source verification, duplicate notification',async t=>{
   const url='https://console.bayarcash-sandbox.com/payment-intent/pi_test';
   const d={order_number:ref,amount:'607.00',currency:'MYR',record_type:'transaction',status:3,transaction_id:'trx_test'};
   t.mock.method(globalThis,'fetch',async (path,opts)=>{
-    if(path.endsWith('payment-intents'))return Response.json({...d,url});
+    if(path.endsWith('payment-intents'))return Response.json({...d,url,id:'pi_test'});
+    if(path.endsWith('/pi_test'))return Response.json({...d,id:'pi_test',status:'paid',attempts:[d]});
     if(path.includes('/transactions/'))return Response.json({...d,id:d.transaction_id,status});
-    if(opts.method==='PATCH'){patches++;txn=JSON.parse(opts.body).txn}
-    return Response.json([{...row,txn,created_at:new Date().toISOString()}]);
+    if(opts.method==='PATCH'&&JSON.parse(opts.body).txn){patches++;txn=JSON.parse(opts.body).txn}
+    return Response.json([{...row,txn,intent_id:"pi_test",created_at:new Date().toISOString()}]);
   });
   assert.deepEqual(await request('start'),{url});
   assert.equal(await request('callback',d),403);
   d.checksum=createHmac('sha256','fixture').update(['607.00','MYR','','','',ref,'','','','transaction','3','','trx_test'].join('|')).digest('hex');
   assert.equal(await request('callback',d),503);
+  assert.deepEqual(await request('status'),{paid:false});
+  status=2;
+  assert.deepEqual(await request('status'),{paid:false});
+  assert.equal(patches,0);
   status=3;
+  assert.deepEqual(await request('status'),{paid:true});
   assert.equal(await request('callback',d),200);
   assert.equal(await request('callback',d),200);
   assert.equal(patches,1);

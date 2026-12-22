@@ -16,6 +16,15 @@ async function db(cfg,query,method='GET',data){
   return (await r.json())[0];
 }
 const reference=/^BM[a-f0-9]{32}$/;
+async function confirm(cfg,row,id) {
+  if(!/^trx_[a-zA-Z0-9_-]+$/.test(id))return false;
+  if(row.txn)return row.txn===id;
+  const trx=await gateway('transactions/'+id,cfg);
+  if(trx.id!==id||!matches(trx,row)||String(trx.status)!=='3')return false;
+  const filter='ref=eq.'+row.ref;
+  const saved=await db(cfg,filter+'&txn=is.null','PATCH',{txn:id})??await db(cfg,filter);
+  return saved?.txn===id;
+}
 export default async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
   res.setHeader('Referrer-Policy','no-referrer');
@@ -30,7 +39,13 @@ export default async function handler(req,res){
     }
     if(op==='status' && req.method==='GET' && reference.test(req.query.ref)){
       const row=await db(cfg,'ref=eq.'+req.query.ref);
-      return res.json({paid:!!row?.txn});
+      if(!row||row.txn||!row.intent_id)return res.json({paid:!!row?.txn});
+      if(!/^pi_[a-zA-Z0-9_-]+$/.test(row.intent_id))return res.status(409).end();
+      const pi=await gateway('payment-intents/'+row.intent_id,cfg);
+      if(pi.id!==row.intent_id||!matches(pi,row))return res.status(409).end();
+      const attempt=pi.attempts?.find(t=>String(t.status)==='3'&&matches(t,row));
+      const paid=pi.status==='paid'&&!!attempt&&await confirm(cfg,row,attempt.transaction_id);
+      return res.json({paid});
     }
     if(req.method!=='POST')return res.status(405).end();
     const d=req.body;
@@ -45,19 +60,20 @@ export default async function handler(req,res){
       const row=await db(cfg,'on_conflict=ref','POST',{ref,sen})??await db(cfg,'ref=eq.'+ref);
       if(!row||row.sen!==sen||row.txn||Date.now()-Date.parse(row.created_at)>23*3600000)return res.status(409).end();
       const payment=await gateway('payment-intents',cfg,intent(row,cfg),d.id);
-      return res.json({url:checkoutURL(payment,row)});
+      const url=checkoutURL(payment,row);
+      if(!/^pi_[a-zA-Z0-9_-]+$/.test(payment.id))return res.status(502).end();
+      const filter='ref=eq.'+ref;
+      const saved=await db(cfg,filter+'&intent_id=is.null','PATCH',{intent_id:payment.id})??await db(cfg,filter);
+      if(saved?.intent_id!==payment.id||saved.txn)return res.status(409).end();
+      return res.json({url});
     }
     if(op!=='callback'||!verified(d,cfg.secret)||!reference.test(d.order_number))return res.status(403).end();
     const filter='ref=eq.'+d.order_number;
     const row=await db(cfg,filter);
     if(!row||!matches(d,row))return res.status(409).end();
     if(String(d.status)!=='3')return res.status(200).send('OK');
-    if(!row.txn){
-      const trx=await gateway('transactions/'+d.transaction_id,cfg);
-      if(trx.id!==d.transaction_id||!matches(trx,row)||String(trx.status)!=='3')return res.status(503).end();
-      const saved=await db(cfg,filter+'&txn=is.null','PATCH',{txn:trx.id})??await db(cfg,filter);
-      if(saved?.txn!==trx.id)return res.status(409).end();
-    }else if(row.txn!==d.transaction_id)return res.status(409).end();
+    if(row.txn&&row.txn!==d.transaction_id)return res.status(409).end();
+    if(!await confirm(cfg,row,d.transaction_id))return res.status(503).end();
     return res.status(200).send('OK');
   }catch{return res.status(502).json({error:'verification_unavailable'})}
 }

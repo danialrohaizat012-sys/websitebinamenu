@@ -1,4 +1,4 @@
-import {quote,intent,verified,matches,gateway,checkoutURL} from '../lib/bayarcash.mjs';
+import {resultState,orderRef,quote,intent,verified,matches,gateway,checkoutURL} from '../lib/bayarcash.mjs';
 const env=process.env;
 function config(){
   const cfg={origin:env.BC_ORIGIN,portal:env.BC_PORTAL,secret:env.BC_SECRET,
@@ -15,7 +15,7 @@ async function db(cfg,query,method='GET',data){
   if(!r.ok)throw Error('ledger');
   return (await r.json())[0];
 }
-const reference=/^BM[a-f0-9]{32}$/;
+const reference=/^BM[A-F0-9]{16}$/;
 async function confirm(cfg,row,id) {
   if(!/^trx_[a-zA-Z0-9_-]+$/.test(id))return false;
   if(row.txn)return row.txn===id;
@@ -28,12 +28,12 @@ async function confirm(cfg,row,id) {
 export default async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
   res.setHeader('Referrer-Policy','no-referrer');
-  const cfg=config(),op=req.query.op;
+  const cfg=config(),op=req.query.op??(req.method==='GET'?'return':'callback');
   if(op==='mode')return res.json({sandbox:!!cfg});
   if(!cfg)return res.status(503).json({error:'disabled'});
   try{
     if(op==='return'){
-      const ref=req.query.ref;
+      const ref=req.query.order_number??req.query.ref;
       if(!reference.test(ref))return res.status(400).end();
       return res.redirect(303,'/checkout.html?test='+ref);
     }
@@ -45,7 +45,7 @@ export default async function handler(req,res){
       if(pi.id!==row.intent_id||!matches(pi,row))return res.status(409).end();
       const attempt=pi.attempts?.find(t=>String(t.status)==='3'&&matches(t,row));
       const paid=pi.status==='paid'&&!!attempt&&await confirm(cfg,row,attempt.transaction_id);
-      return res.json({paid});
+      return res.json({paid,state:resultState(pi,paid)});
     }
     if(req.method!=='POST')return res.status(405).end();
     const d=req.body;
@@ -56,7 +56,7 @@ export default async function handler(req,res){
       let sen;
       try{sen=quote(d)}catch{return res.status(422).end()}
       if(sen!==d.expected)return res.status(409).end();
-      const ref='BM'+d.id.replaceAll('-','');
+      const ref=orderRef(d.id);
       const row=await db(cfg,'on_conflict=ref','POST',{ref,sen})??await db(cfg,'ref=eq.'+ref);
       if(!row||row.sen!==sen||row.txn||Date.now()-Date.parse(row.created_at)>23*3600000)return res.status(409).end();
       const payment=await gateway('payment-intents',cfg,intent(row,cfg),d.id);

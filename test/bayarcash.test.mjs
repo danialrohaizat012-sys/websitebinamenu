@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHmac} from 'node:crypto';
-import {quote,checkoutURL,intent} from '../lib/bayarcash.mjs';
+import {resultState,orderRef,quote,checkoutURL,intent} from '../lib/bayarcash.mjs';
 import handler from '../api/bayarcash.mjs';
 const body={id:'12345678-1234-4123-8123-123456789012',outlets:[{plan:'Pro',qty:25,pos:false}],ship:'8',expected:60700};
-const ref='BM'+body.id.replaceAll('-',''),row={ref,sen:60700};
+const ref=orderRef(body.id),row={ref,sen:60700};
 const origin='https://preview.example.com';
 function request(op,data=body){
   const res={code:200,setHeader(){},status(n){this.code=n;return this},end(){return this.code},send(){return this.code},json(v){return this.code===200?v:this.code}};
@@ -40,13 +40,22 @@ test('sandbox only, two source verification, duplicate notification',async t=>{
   assert.equal(await request('callback',d),403);
   d.checksum=createHmac('sha256','fixture').update(['607.00','MYR','','','',ref,'','','','transaction','3','','trx_test'].join('|')).digest('hex');
   assert.equal(await request('callback',d),503);
-  assert.deepEqual(await request('status'),{paid:false});
+  assert.deepEqual(await request('status'),{paid:false,state:'pending'});
   status=2;
-  assert.deepEqual(await request('status'),{paid:false});
+  assert.deepEqual(await request('status'),{paid:false,state:'pending'});
   assert.equal(patches,0);
   status=3;
-  assert.deepEqual(await request('status'),{paid:true});
+  assert.deepEqual(await request('status'),{paid:true,state:'paid'});
   assert.equal(await request('callback',d),200);
   assert.equal(await request('callback',d),200);
   assert.equal(patches,1);
+});
+
+test('short, stable FPX reference',()=>{assert.match(ref,/^BM[A-F0-9]{16}$/);assert.equal(ref,orderRef(body.id));assert.notEqual(ref,orderRef(body.id+'a'))});
+
+test('query-free gateway URLs and failure handling',()=>{
+  const req=intent(row,{origin,secret:'test',portal:'fixture'});
+  for(const link of [req.return_url,req.callback_url])assert.equal(new URL(link).search,'');
+  assert.equal(resultState({attempts:[{status:2}]},false),'failed');
+  assert.equal(resultState({status:'paid'},false),'pending');
 });

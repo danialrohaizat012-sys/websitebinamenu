@@ -8,7 +8,7 @@ Use an isolated Supabase test project. Run this once in its SQL editor.
 
 ```sql
 create table public.bm_fpx_test (
-  ref text primary key check (ref ~ '^BM[a-f0-9]{32}$'),
+  ref text primary key check (ref ~ '^BM[A-F0-9]{16}$'),
   sen integer not null check (sen > 0),
   intent_id text unique,
   txn text unique,
@@ -24,3 +24,9 @@ Set Vercel variables only on the dedicated sandbox branch. BC_MODE=sandbox, BC_O
 Run `node --test test/bayarcash.test.mjs`. Verify the sandbox payment, failure and cancellation, retry, signed callback, return page and transaction lookup against https://api-reference.bayarcash.com/. When callbacks cannot reach a protected preview, the return page checks the stored payment intent and verifies a successful attempt against the transaction endpoint. This does not validate webhook delivery. The ledger records successful transactions only. Unconfirmed states remain pending. Verify the sandbox redirect host, signed amount formatting and return query handling before live work.
 
 Live release requires merchant approval, confirmed prices and channels, a durable order with fulfilment details, reconciliation for unsuccessful and refunded payments and explicit production configuration. No customer details are forwarded in this test.
+
+## Sandbox test results
+
+The BinaMenu checkout and shared gateway library were exercised on loopback with in-memory rows and synthetic details. A 34-character order number returned 422. The shorter reference was accepted. The provider appends its own query string, so both gateway URLs must be free of query parameters. The handler identifies browser returns by GET and notifications by POST. A redirect never authorizes fulfilment.
+
+Pro + 25 cards + peninsula shipping (MYR 607) returned successfully for both the mock approval and decline paths. Approved payments also matched the separate transaction lookup. No live charge, customer order, subscription or real callback was submitted. The Vercel deployment, persistent database and webhook delivery still require end-to-end tests.

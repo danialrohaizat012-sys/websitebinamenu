@@ -15,11 +15,12 @@ const $=id=>document.getElementById(id),prices={Lite:29,Smart:69,Pro:99};let ste
   const mode=await fetch(endpoint+'mode').then(r=>r.json()).catch(()=>null);
   if(!mode?.sandbox)return;
   const ref=q.get('test'),notice=$('bc-notice');
-  if(/^BM[a-f0-9]{32}$/.test(ref)){
+  if(/^BM[A-F0-9]{16}$/.test(ref)){
     $('checkout').before(notice);
     notice.textContent='Menunggu pengesahan FPX ujian. Muat semula untuk semak status.';
     for(let i=0;i<6;i++){
       const result=await fetch(endpoint+'status&ref='+ref).then(r=>r.json()).catch(()=>null);
+      if(result?.state==='failed'){notice.textContent='Bank ujian menolak atau membatalkan pembayaran. Tiada caj dibuat.';break}
       if(result?.paid){notice.textContent='BayarCash mengesahkan ujian FPX. Tiada langganan diaktifkan.';break}
       await new Promise(done=>setTimeout(done,3000));
     }

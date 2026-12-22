@@ -264,6 +264,16 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
 #try-menu [hidden]{display:none!important}#try-menu button:focus-visible{outline:3px solid #165dde;outline-offset:2px}
 #try-menu .demo-tabs button,#demo-sold{min-height:34px}
 #try-menu .demo-tabs button[aria-pressed=true]{background:#aa300f}
+</style><style>
+.plan-finder{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#172134;color:white;border-radius:20px;padding:20px 24px;margin:24px auto}
+.plan-finder label{font-weight:700;flex:1 1 180px}
+.plan-finder select{min-width:0;max-width:100%;flex:1 1 290px;background:white;color:#172134;border-radius:10px;font:inherit;padding:10px;border:0;min-height:48px}
+.plan-finder a{display:grid;place-items:center;color:white;background:#bd330e;border-radius:10px;min-height:48px;padding:8px 18px;font-weight:700;text-decoration:none}
+#harga .plan{box-shadow:none;border:1px solid #dce2e8}
+#harga .plan.is-match{border-color:#c73712;box-shadow:0 0 0 2px #c73712}
+#calc{scroll-margin-top:100px}
+#calc input:focus-visible,#calc select:focus-visible,.plan-finder :focus-visible{outline:3px solid #ffbc87;outline-offset:3px}
+@media(max-width:640px){.plan-finder{padding:16px;gap:10px}.plan-finder a,.plan-finder select{width:100%;font-size:16px}.plan-finder label{flex-basis:100%}}
 </style></head>
 <body>
 
@@ -356,7 +366,12 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
     <p class="eyebrow" style="text-align:center">Harga</p>
     <h2 id="harga-h" style="text-align:center;margin-top:12px">Satu harga bulanan bagi setiap outlet</h2>
     <p class="lead center" style="margin-top:14px">Pilih ikut cara anda ambil pesanan. Kad NFC dijual berasingan.</p>
-    <div class="plans">
+    <div class="plan-finder">
+<label for="need">Apa yang kedai anda perlukan?</label>
+<select id="need"><option value="Lite">Papar menu dan harga</option><option value="Smart">Terima pesanan di meja</option><option value="Pro">Terima pesanan di laman sendiri</option></select>
+<a href="#calc" id="estimate" data-plan="Lite">Kira kos Lite →</a>
+</div>
+<div class="plans">
       <article class="plan hot"><span class="tag">MENU SAHAJA</span>
         <h3>Lite</h3>
         <p class="for">Untuk kedai yang hanya mahu menu digital.</p>
@@ -369,7 +384,7 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
           <li>Tanda item habis dengan satu tekan</li>
           <li>Pilih gaya paparan dan warna kedai</li>
         </ul>
-        <a class="btn btn-ghost" href="#mula" data-plan="Lite">Pilih Lite</a>
+        <a class="btn btn-ghost" href="#calc" data-plan="Lite">Pilih Lite</a>
       </article>
       <article class="plan">
         
@@ -385,7 +400,7 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
           <li>Mod pelayan: kru ambil order guna telefon</li>
           <li>Laporan penggunaan mingguan</li>
         </ul>
-        <a class="btn btn-green" href="#mula" data-plan="Smart">Pilih Smart</a>
+        <a class="btn btn-green" href="#calc" data-plan="Smart">Pilih Smart</a>
       </article>
       <article class="plan">
         
@@ -393,7 +408,7 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
         <div class="price"><b>RM99</b><span>/bulan</span></div>
         <p class="start">+ RM20 setiap kad PVC NFC (pilihan, sekali bayar)</p>
         <ul><li><strong>Semua ciri Lite + Smart</strong></li><li>Menu digital melalui NFC dan QR, dengan gambar, harga dan kemas kini sendiri</li><li>Pesanan terus dari meja, mod pelayan dan dashboard kru</li><li>Website restoran sendiri dengan menu digital</li><li>Pesanan pickup segera atau berjadual dan semakan status</li><li>Delivery oleh restoran sendiri (boleh diaktifkan atau dimatikan)</li><li>Tempahan meja dan pra-tempahan makanan (boleh diaktifkan oleh owner)</li><li>Subdomain BinaMenu termasuk</li><li>Bayaran terus kepada restoran, tanpa komisen BinaMenu</li></ul>
-        <a class="btn btn-ghost" href="#mula" data-plan="Pro">Pilih Pro</a>
+        <a class="btn btn-ghost" href="#calc" data-plan="Pro">Pilih Pro</a>
       </article>
     </div>
     <div class="fine">
@@ -408,7 +423,7 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
 <section id="mula" aria-labelledby="mula-h">
   <div class="wrap">
     <p class="eyebrow" style="text-align:center">Cara mula</p>
-    <h2 id="mula-h" style="text-align:center;margin-top:12px">Pilih cara terima kit rasmi</h2>
+    <h2 id="mula-h" style="text-align:center;margin-top:12px">Kira kos untuk kedai anda</h2>
     <div class="get">
       <div class="opt main">
         <h3>Tempah kit &amp; pos</h3>
@@ -425,11 +440,11 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
       <label class="field" for="c-plan">Pelan
         <select id="c-plan"><option value="Lite">Lite · RM29/bulan</option><option value="Smart">Smart · RM69/bulan</option><option value="Pro">Pro · RM99/bulan</option></select>
       </label>
-      <label class="field" for="c-tables">Bilangan kad PVC NFC (RM20/kad)<input id="c-tables" inputmode="numeric" type="number" min="0" max="200" value="1"></label>
+      <label class="field" for="c-tables">Bilangan kad PVC NFC (RM20/kad)<input id="c-tables" required inputmode="numeric" type="number" min="0" max="200" value="1"></label>
       <label class="field" for="c-way">Cara terima
         <select id="c-way"><option value="pos">Pos</option><option value="pasang">Pemasangan (Kota Bharu)</option></select>
       </label>
-      <div class="order-addons"><b>Add-on dipilih</b><div id="order-addons-list">Tiada add-on.</div><a href="#addons">Pilih atau ubah add-on</a><small id="addon-quote-note" hidden>BinaPOS menambah RM50 kepada langganan bulanan.</small></div><div class="btns"><button class="btn btn-green" type="submit" id="c-go">Teruskan ke pembayaran</button></div>
+      <div class="order-addons"><b>Add-on dipilih</b><div id="order-addons-list">Tiada add-on.</div><a href="#addons">Pilih atau ubah add-on</a><small id="addon-quote-note" hidden>BinaPOS menambah RM50 kepada langganan bulanan.</small></div><div class="btns"><button class="btn btn-green" type="submit" id="c-go">Semak anggaran</button></div>
       <div class="cost-breakdown"><div>Langganan bulanan <b id="monthly-total">RM29/bulan</b></div><div>Kad NFC · sekali bayar <b id="hardware-total">RM20</b></div></div><p class="total" aria-live="polite"><span>Jumlah bulan pertama (anggaran)</span><b id="c-total">RM49</b><span id="c-detail"></span></p>
     </form>
 </div></section>
@@ -518,9 +533,14 @@ function calc(){
  const monthly=PRICE[plan]+(selectedAddons.has("BinaPOS")?50:0); const total=monthly+sets*SET; $("monthly-total").textContent="RM"+monthly+"/bulan"; $("hardware-total").textContent="RM"+(sets*SET);
  $("c-total").textContent="RM"+total;
  $("c-detail").textContent=`RM${monthly} bulan pertama + ${sets} kad PVC NFC × RM${SET} · kemudian RM${monthly}/bulan`+(way==="pos"?" · kos pos dikira di checkout":" · pemasangan melalui sebut harga")+(selectedAddons.has("BinaPOS")?" · termasuk BinaPOS RM50/bulan":"");
- $("c-go").textContent="Pratonton tempahan";
+ $("estimate").dataset.plan=plan;
+ $("estimate").textContent="Kira kos "+plan+" →";
+ $("need").value=plan;
+ document.querySelectorAll(".plans article").forEach(el=>el.classList.toggle("is-match",el.querySelector("h3").textContent.trim()===plan));
+ $("c-go").textContent="Semak anggaran";
  return {plan,way,sets,total,monthly};
 }
+$("need").addEventListener("change",()=>{$("c-plan").value=$("need").value;$("f-plan").value=$("need").value;calc()});
 ["c-plan","c-tables","c-way"].forEach(id=>$(id).addEventListener("input",calc));
 calc();
 $("calc").addEventListener("submit",e=>{e.preventDefault();const c=calc();location.href="/checkout.html?"+new URLSearchParams({plan:c.plan,qty:String(c.sets),pos:selectedAddons.has("BinaPOS")?"1":"0",way:c.way}).toString()});

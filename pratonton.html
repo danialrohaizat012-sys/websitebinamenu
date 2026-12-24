@@ -1,0 +1,66 @@
+<!doctype html><html lang="ms"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>BinaMenu · Simulasi tempahan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#13284a;font:16px/1.55 system-ui}header{background:#102344;color:white}header div,main{width:min(92%,660px);margin:auto}header div{display:flex;align-items:center;justify-content:space-between;padding:16px 0}b{font-size:21px;letter-spacing:-1px}b span{color:#ff784e}small{font-size:12px;font-weight:700;letter-spacing:.06em}main{padding:28px 0}article{background:white;padding:clamp(18px,5vw,36px);box-shadow:0 8px 34px #1829440d;border-radius:22px;border:1px solid #e2e8ef}h1{font-size:clamp(26px,5vw,36px);line-height:1.15;margin:8px 0 22px;letter-spacing:-1.2px}p{color:#465875}output{display:block;padding:15px;background:#eff5fc;border-radius:12px;font-weight:600;white-space:pre-line}input,button,select{display:block;border:1px solid #cdd6e0;font:inherit;border-radius:10px;padding:12px;width:100%;margin:6px 0 16px;color:inherit;background:white}button{background:#10335b;color:white;font-weight:700;cursor:pointer;margin:20px 0 0}button:hover{background:#195580}progress{accent-color:#f24a20;width:100%;height:10px;margin-bottom:20px}a{color:#194166}footer{font-size:13px;margin-top:22px}label{font-size:14px;font-weight:600}article small{color:#a93615}aside{color:#086044;background:#e1f7ea;padding:14px;border-radius:10px;margin-bottom:16px}
+</style>
+<header><div><b>Bina<span>Menu</span></b><small>SIMULASI · P0</small></div></header>
+<main><progress max="8" value="1"></progress><article><small id="step"></small><h1></h1><form></form></article><footer>Data contoh sahaja. Tiada e-mel, pembayaran atau pesanan sebenar dihantar. <a href="?">Mula semula</a></footer></main>
+<script>
+const $=s=>document.querySelector(s),q=new URLSearchParams(location.search),prices={lite:29,smart:69,pro:99};
+const list=(q.get('cart')||'pro:5').split(',').map(x=>x.split(':')).filter(([p,c])=>Object.hasOwn(prices,p)&&/^\d{1,3}$/.test(c)&&+c<=200);
+if(!list.length)list.push(['pro','5']);
+const [plan,cards]=list[0],monthly=list.reduce((t,x)=>t+prices[x[0]],0),post=+q.get('ship')||0,total=monthly+list.reduce((t,x)=>t+x[1]*20,0)+post;
+let tables=25,i=0,qty=1,item='Nasi ayam',price=9,shop='Dapur Melur';
+const pages=[
+['Akaun pemilik','Semak tempahan',()=>'<output>'+list.map(([p,c])=>p.toUpperCase()+' · '+c+' kad NFC').join('\n')+'\nPos RM'+post+'\nBulan pertama RM'+total+' · Kemudian RM'+monthly+'/bulan</output><p>Daftar sebagai pemilik menggunakan akaun contoh pemilik@example.com.</p>','Daftar akaun contoh'],
+['Peti masuk','Sahkan e-mel anda',()=>'<p>Dalam aplikasi sebenar, buka pautan pengesahan dalam pelayar yang sama. Ini contoh langkah pengesahan.</p>','Simulasikan pengesahan'],
+['Persediaan','Maklumat kedai',()=>'<label>Nama kedai contoh<input id="shop" required maxlength="60" value="Dapur Melur"></label>'+(plan==='lite'?'': '<label>Bilangan meja<input id="tables" type="number" value="25" required min="1" max="200"></label><p>Bilangan kad dan meja berasingan. Meja tanpa kad boleh menggunakan QR bercetak.</p>')+(list.length>1?'<p>Simulasi persediaan menggunakan outlet pertama sahaja.</p>':''),'Dapatkan rujukan'],
+['Pindahan manual','Muat naik resit',()=>'<output>BM-DEMO-025 · RM'+total+'</output><p>Dalam aplikasi, sahkan butiran bank dengan BinaLab di WhatsApp sebelum membayar.</p><aside>Simulasi sahaja. Gunakan resit contoh atau gambar ujian. Jangan pilih resit bank sebenar.</aside><label>Gambar ujian · JPG atau PNG sehingga 4 MB<input type="file" id="file" accept="image/jpeg,image/png"></label><p role="alert" id="error"></p><div id="proof"></div>','Hantar untuk semakan'],
+['Admin operasi','Semak pindahan',()=>'<aside>Resit diterima · Langganan belum aktif</aside><div id="proof"></div><p>Semak jumlah dan rujukan pada penyata bank. Gambar resit sahaja tidak membuktikan wang masuk.</p><label><input style="display:inline;width:auto" required type="checkbox" id="match"> Saya sahkan RM'+total+' masuk dalam penyata contoh.</label>','Sahkan dan aktifkan sebulan'],
+
+['Dashboard pemilik','Tambah hidangan pertama',()=>'<aside>Akses sebulan · '+plan.toUpperCase()+(plan==='lite'?'':' · '+tables+' meja')+'</aside><label>Nama hidangan<input required id="item" value="Nasi ayam"></label><label>Harga (RM)<input id="price" required type="number" min="0.01" step=".01" value="9"></label>','Buka menu pelanggan'],
+['Menu pelanggan','',()=>'<output id="dish"></output>'+(plan==='lite'?'<p>Lite memaparkan menu sahaja. Pesanan meja tersedia pada Smart dan Pro.</p>':'<label>Kuantiti<input id="qty" type="number" min="1" max="20" required value="1"></label>'),'Hantar pesanan contoh'],
+['Skrin kru','Meja '+tables,()=>'<aside>Baharu · #001</aside><output id="dish"></output>','Tandakan selesai'],
+['Dashboard pemilik','Pesanan selesai',()=>'<aside>1 pesanan selesai · Tiada pesanan menunggu</aside><output>Nilai pesanan RM'+(qty*price).toFixed(2)+'</output><p>Untuk pembaharuan, pemilik memohon sebulan lagi dan operasi mengesahkan pindahan baharu. Tiada caj automatik.</p>','Ulang simulasi']
+];
+let proofURL='';
+function sample(){
+ if(proofURL)URL.revokeObjectURL(proofURL);
+ proofURL='';
+ $('#proof').innerHTML='<div style="background:#f2f7f4;border:1px dashed #387360;border-radius:16px;padding:20px;margin:14px 0"><small>RESIT CONTOH · BUKAN TRANSAKSI</small><h2>RM'+total+'.00</h2>BM-DEMO-025 · Pindahan manual</div>'
+}
+function receipt(){
+ const input=$('#file'),submit=$('form button');
+ if(!proofURL)sample();
+ else{const im=document.createElement('img');im.src=proofURL;im.alt='Gambar ujian';im.style.width='100%';$('#proof').replaceChildren(im)}
+ if(!input)return;
+ input.onchange=async()=>{
+ const f=input.files[0];sample();$('#error').textContent='';submit.disabled=false;
+ if(!f)return;
+ submit.disabled=true;
+ try{
+ if(!['image/jpeg','image/png'].includes(f.type)||f.size>4194304)throw Error();
+ const im=new Image(),url=URL.createObjectURL(f);im.src=url;
+ try{await im.decode()}catch(e){URL.revokeObjectURL(url);throw e}
+ if(input.files[0]!==f){URL.revokeObjectURL(url);return}
+ proofURL=url;im.alt='Gambar ujian';im.style.width='100%';$('#proof').replaceChildren(im);submit.disabled=false;
+ }catch{if(input.files[0]===f){$('#proof').replaceChildren();$('#error').textContent='Pilih JPG atau PNG yang sah sehingga 4 MB, atau kosongkan pilihan untuk resit contoh.'}}
+ }
+}
+function draw(){
+ const [role,title,body,action]=pages[i],last=plan==='lite'?6:8;
+ $('progress').max=last+1;$('progress').value=i+1;$('#step').textContent=(i+1)+' / '+(last+1)+' · '+role;
+ $('h1').textContent=i===6?shop+(plan==='lite'?'':' · Meja '+tables):i===7?'Meja '+tables:title;
+ $('form').innerHTML=body()+'<button>'+(i===6&&plan==='lite'?'Ulang simulasi':action)+'</button>';
+ if($('#proof'))receipt();
+ if($('#dish'))$('#dish').textContent=qty+' × '+item+' · RM'+(qty*price).toFixed(2)
+}
+$('form').onsubmit=e=>{
+ e.preventDefault();
+ if(i===2){tables=+$('#tables')?.value||0;shop=$('#shop').value}
+ if(i===3&&$('form button').disabled)return;
+ if(i===4){if(!$('#match').checked)return;if(proofURL)URL.revokeObjectURL(proofURL);proofURL=''}
+ if(i===5){item=$('#item').value;price=+$('#price').value;qty=1}
+ if(i===6)qty=+$('#qty')?.value||1;
+ i=i===8||i===6&&plan==='lite'?0:i+1;draw()
+};draw()
+</script></html>

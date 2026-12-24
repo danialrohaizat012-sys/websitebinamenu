@@ -274,7 +274,7 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
 #calc{scroll-margin-top:100px}
 #calc input:focus-visible,#calc select:focus-visible,.plan-finder :focus-visible{outline:3px solid #ffbc87;outline-offset:3px}
 @media(max-width:640px){.plan-finder{padding:16px;gap:10px}.plan-finder a,.plan-finder select{width:100%;font-size:16px}.plan-finder label{flex-basis:100%}}
-</style></head>
+</style><style>.pro-sample{display:grid;grid-template-columns:1fr minmax(350px,420px);gap:clamp(32px,7vw,110px);align-items:center}.pro-sample iframe{width:100%;height:610px;border:7px solid #102344;border-radius:34px;box-shadow:0 22px 52px #09254923;background:#fcfaf7}#contoh-pro{background:linear-gradient(125deg,#fff 52%,#e2f4ec)}@media(max-width:800px){.pro-sample{grid-template-columns:1fr}.pro-sample iframe{max-width:430px;justify-self:center;height:min(68dvh,570px);border-width:4px}}</style><style>.bm-compare{padding-block:38px}.bm-compare table{width:100%;border-collapse:collapse;margin:20px 0}.bm-compare td,.bm-compare th{padding:14px 4px;text-align:center;border-bottom:1px solid #dfdfdc}.bm-compare tr>:first-child{text-align:left;width:49%}.bm-compare a{font-weight:700;color:#116340}@media(max-width:500px){.bm-compare{font-size:14px}}</style></head>
 <body>
 
 <nav class="nav" aria-label="Utama">
@@ -299,7 +299,7 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
       
       <p class="lead">Tukar harga dan tandakan hidangan habis tanpa cetak semula. Dengan Smart atau Pro, pelanggan boleh terus pesan dari meja dan kru terima pesanan di skrin.</p>
       <div class="hero-cta">
-        <a class="btn btn-green" href="#try-menu">Cuba hantar pesanan</a>
+        <a class="btn btn-green" href="#try-menu">Cuba demo meja</a> <a class="btn btn-ghost" href="#contoh-pro">Cuba laman Pro</a>
         <a class="btn btn-ghost" href="#harga">Lihat harga</a>
       </div>
       <ul class="hero-points">
@@ -374,7 +374,7 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
 <div class="plans">
       <article class="plan hot"><span class="tag">MENU SAHAJA</span>
         <h3>Lite</h3>
-        <p class="for">Untuk kedai yang hanya mahu menu digital.</p>
+        <p class="for">Pelanggan lihat menu di telefon dan pesan dengan pelayan.</p>
         <div class="price"><b>RM29</b><span>/bulan</span></div>
         <p class="start">+ RM20 setiap kad PVC NFC (pilihan, sekali bayar)</p>
         <ul>
@@ -389,7 +389,7 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
       <article class="plan">
         
         <h3>Smart</h3>
-        <p class="for">Untuk kedai yang ambil order di meja dan sesak waktu puncak.</p>
+        <p class="for">Pelanggan hantar pesanan sendiri. Kru nampak meja dan catatan.</p>
         <div class="price"><b>RM69</b><span>/bulan</span></div>
         <p class="start">+ RM20 setiap kad PVC NFC (pilihan, sekali bayar)</p>
         <ul>
@@ -404,7 +404,7 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
       </article>
       <article class="plan">
         
-        <h3>Pro</h3><p class="for">Untuk restoran yang juga mahu laman pesanan sendiri bagi pengambilan dan penghantaran.</p>
+        <h3>Pro</h3><p class="for">Kongsi pautan kedai untuk pesanan ambil sendiri atau penghantaran.</p>
         <div class="price"><b>RM99</b><span>/bulan</span></div>
         <p class="start">+ RM20 setiap kad PVC NFC (pilihan, sekali bayar)</p>
         <ul><li><strong>Semua ciri Lite + Smart</strong></li><li>Menu digital melalui NFC dan QR, dengan gambar, harga dan kemas kini sendiri</li><li>Pesanan terus dari meja, mod pelayan dan dashboard kru</li><li>Website restoran sendiri dengan menu digital</li><li>Pesanan pickup segera atau berjadual dan semakan status</li><li>Delivery oleh restoran sendiri (boleh diaktifkan atau dimatikan)</li><li>Tempahan meja dan pra-tempahan makanan (boleh diaktifkan oleh owner)</li><li>Subdomain BinaMenu termasuk</li><li>Bayaran terus kepada restoran, tanpa komisen BinaMenu</li></ul>
@@ -418,7 +418,16 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
   </div>
 </section>
 
-<section id="addons"><div class="wrap"><p class="eyebrow">Add-on pilihan</p><h2 style="margin-top:12px">Sesuaikan BinaMenu dengan restoran anda</h2><p class="lead" style="margin-top:12px">Tambah sistem kaunter bersepadu kepada mana-mana pakej.</p><div class="get addon-grid"><article class="opt"><p class="eyebrow">Modul langganan</p><h3>BinaPOS</h3><p>Sistem kaunter bersepadu untuk Lite, Smart dan Pro. Urus jualan walk-in, rekod pembayaran, resit, syif, tunai dan laporan jualan menggunakan menu yang sama.</p><span class="addon-price">RM50 / bulan / outlet</span><p>Lite + POS RM79 · Smart + POS RM119 · Pro + POS RM149 sebulan.</p><button type="button" class="btn btn-ghost addon-toggle" data-addon="BinaPOS" aria-pressed="false">+ Tambah BinaPOS</button><p class="note">Gunakan menu yang sama untuk pesanan dan jualan kaunter.</p></article></div><div class="addon-actions"><p id="addon-count" role="status">Belum ada add-on dipilih.</p><a class="btn btn-green" href="#calc">Teruskan ke tempahan</a><button type="button" class="btn btn-ghost" id="addon-only">Pelanggan sedia ada · Tambah BinaPOS</button></div></div></section>
+<div class="wrap bm-compare"><h3>Apa yang pelanggan boleh buat?</h3><table><thead><tr><th>Di kedai anda</th><th>Lite</th><th>Smart</th><th>Pro</th></tr></thead><tbody><tr><td>Imbas QR dan lihat menu</td><td>Ya</td><td>Ya</td><td>Ya</td></tr><tr><td>Pesan dari meja ke skrin kru</td><td>—</td><td>Ya</td><td>Ya</td></tr><tr><td>Pesan melalui laman kedai</td><td>—</td><td>—</td><td>Ya</td></tr></tbody></table><a href="#contoh-pro">Lihat contoh laman yang termasuk dalam Pro ↓</a></div>
+<section id="contoh-pro" aria-labelledby="pro-title">
+<div class="wrap pro-sample"><div><p class="eyebrow">Termasuk dalam pelan Pro</p>
+<h2 id="pro-title" style="margin:16px 0">Laman pesanan sendiri, tanpa caj tambahan.</h2>
+<p class="lead">Begini cara pelanggan memesan terus dari kedai anda. Cuba pilih “Ambil sendiri”, tambah Latte Gula Melaka dan semak troli di Kopi Rimbun.</p>
+<p style="margin:20px 0 28px">Gunakan logo, warna dan menu sendiri. Anda tentukan sama ada mahu terima pesanan untuk ambil sendiri, penghantaran atau tempahan meja.</p>
+<a class="btn btn-green" href="kopi-rimbun.html" target="_blank" rel="noopener">Cuba laman Kopi Rimbun ↗</a>
+<p style="margin-top:16px;font-size:14px">Kedai rekaan · Tiada bayaran atau pesanan sebenar. Domain tersuai ialah pilihan tambahan.</p>
+</div><iframe src="kopi-rimbun.html" title="Cuba menu Kopi Rimbun" loading="lazy"></iframe></div></section>
+<section id="addons"><div class="wrap"><h2>BinaPOS</h2><p>Belum dibuka untuk langganan. Tiada caj tambahan.</p><button id="addon-only" class="btn btn-ghost">Tanya tentang BinaPOS</button><span hidden id="addon-count"></span></div></section>
 
 <section id="mula" aria-labelledby="mula-h">
   <div class="wrap">
@@ -444,7 +453,7 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
       <label class="field" for="c-way">Cara terima
         <select id="c-way"><option value="pos">Pos</option><option value="pasang">Pemasangan (Kota Bharu)</option></select>
       </label>
-      <div class="order-addons"><b>Add-on dipilih</b><div id="order-addons-list">Tiada add-on.</div><a href="#addons">Pilih atau ubah add-on</a><small id="addon-quote-note" hidden>BinaPOS menambah RM50 kepada langganan bulanan.</small></div><div class="btns"><button class="btn btn-green" type="submit" id="c-go">Semak anggaran</button></div>
+      <div class="order-addons"><b>Add-on dipilih</b><div id="order-addons-list">Tiada add-on.</div><a href="#addons">Status BinaPOS</a><small id="addon-quote-note" hidden>BinaPOS menambah RM50 kepada langganan bulanan.</small></div><div class="btns"><button class="btn btn-green" type="submit" id="c-go">Semak anggaran</button></div>
       <div class="cost-breakdown"><div>Langganan bulanan <b id="monthly-total">RM29/bulan</b></div><div>Kad NFC · sekali bayar <b id="hardware-total">RM20</b></div></div><p class="total" aria-live="polite"><span>Jumlah bulan pertama (anggaran)</span><b id="c-total">RM49</b><span id="c-detail"></span></p>
     </form>
 </div></section>
@@ -463,7 +472,7 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
       <details><summary>Pelanggan saya lebih suka panggil pelayan. Masih berguna?</summary><p>Dengan mod pelayan dalam Smart dan Pro, kru ambil order guna telefon dan pesanan tetap masuk ke skrin kru ikut nombor meja.</p></details>
       <details><summary>Siapa yang isi menu?</summary><p>Staf kedai, melalui halaman admin yang mudah. Harga, gambar dan item habis boleh dikemas kini bila-bila masa.</p></details>
       <details><summary>Boleh pasangkan untuk saya?</summary><p>Boleh, untuk kedai di sekitar Kota Bharu. Caj pemasangan ikut jarak; hubungi kami melalui WhatsApp untuk sebut harga. Di luar Kota Bharu, kit dipos bersama video panduan.</p></details>
-      <details><summary>Pelanggan bayar macam mana?</summary><p>Bayaran terus kepada restoran. Smart: bayar di kaunter. Pro: bayar semasa pickup atau DuitNow QR manual jika diaktifkan. Tiada payment gateway pesanan restoran.</p></details>
+      <details><summary>Pelanggan bayar macam mana?</summary><p>Bayaran terus kepada restoran. Smart: bayar di kaunter. Pro: bayar semasa pickup mengikut kaedah yang dipersetujui dengan restoran. Tiada payment gateway pesanan restoran.</p></details>
       <details><summary>Boleh naik taraf dari Lite ke Smart?</summary><p>Boleh. Kad PVC NFC yang sama terus digunakan, tak perlu tukar kad PVC NFC.</p></details>
       <details><summary>Meja saya besi atau kaca. Boleh guna?</summary><p>Tag NFC biasa kurang berkesan di atas permukaan besi. Beritahu kami jenis meja anda sebelum tempah supaya kami boleh cadangkan cara pemasangan yang sesuai.</p></details>
     </div>
@@ -525,7 +534,7 @@ function renderAddons(){
  $("addon-quote-note").hidden=!on;
 }
 document.querySelectorAll("[data-addon]").forEach(b=>b.addEventListener("click",()=>{if(selectedAddons.has("BinaPOS"))selectedAddons.delete("BinaPOS");else selectedAddons.add("BinaPOS");renderAddons();calc()}));
-$("addon-only").addEventListener("click",()=>{window.location.href=wa("Salam, saya pelanggan BinaMenu sedia ada dan ingin menambah BinaPOS.")});
+$("addon-only").addEventListener("click",()=>{window.location.href=wa("Salam, saya pelanggan BinaMenu sedia ada dan ingin bertanya tentang BinaPOS.")});
 function calc(){
  
  const plan=$("c-plan").value,way=$("c-way").value;
@@ -537,7 +546,7 @@ function calc(){
  $("estimate").textContent="Kira kos "+plan+" →";
  $("need").value=plan;
  document.querySelectorAll(".plans article").forEach(el=>el.classList.toggle("is-match",el.querySelector("h3").textContent.trim()===plan));
- $("c-go").textContent="Semak anggaran";
+ $("c-go").textContent="Teruskan ke tempahan";
  return {plan,way,sets,total,monthly};
 }
 $("need").addEventListener("change",()=>{$("c-plan").value=$("need").value;$("f-plan").value=$("need").value;calc()});

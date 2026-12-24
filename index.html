@@ -274,10 +274,34 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
 #calc{scroll-margin-top:100px}
 #calc input:focus-visible,#calc select:focus-visible,.plan-finder :focus-visible{outline:3px solid #ffbc87;outline-offset:3px}
 @media(max-width:640px){.plan-finder{padding:16px;gap:10px}.plan-finder a,.plan-finder select{width:100%;font-size:16px}.plan-finder label{flex-basis:100%}}
-</style><style>.pro-sample{display:grid;grid-template-columns:1fr minmax(350px,420px);gap:clamp(32px,7vw,110px);align-items:center}.pro-sample iframe{width:100%;height:610px;border:7px solid #102344;border-radius:34px;box-shadow:0 22px 52px #09254923;background:#fcfaf7}#contoh-pro{background:linear-gradient(125deg,#fff 52%,#e2f4ec)}@media(max-width:800px){.pro-sample{grid-template-columns:1fr}.pro-sample iframe{max-width:430px;justify-self:center;height:min(68dvh,570px);border-width:4px}}</style><style>.bm-compare{padding-block:38px}.bm-compare table{width:100%;border-collapse:collapse;margin:20px 0}.bm-compare td,.bm-compare th{padding:14px 4px;text-align:center;border-bottom:1px solid #dfdfdc}.bm-compare tr>:first-child{text-align:left;width:49%}.bm-compare a{font-weight:700;color:#116340}@media(max-width:500px){.bm-compare{font-size:14px}}</style></head>
+</style><style>.pro-sample{display:grid;grid-template-columns:1fr minmax(350px,420px);gap:clamp(32px,7vw,110px);align-items:center}.pro-sample iframe{width:100%;height:610px;border:7px solid #102344;border-radius:34px;box-shadow:0 22px 52px #09254923;background:#fcfaf7}#contoh-pro{background:linear-gradient(125deg,#fff 52%,#e2f4ec)}@media(max-width:800px){.pro-sample{grid-template-columns:1fr}.pro-sample iframe{max-width:430px;justify-self:center;height:min(68dvh,570px);border-width:4px}}</style><style>.bm-compare{padding-block:38px}.bm-compare table{width:100%;border-collapse:collapse;margin:20px 0}.bm-compare td,.bm-compare th{padding:14px 4px;text-align:center;border-bottom:1px solid #dfdfdc}.bm-compare tr>:first-child{text-align:left;width:49%}.bm-compare a{font-weight:700;color:#116340}@media(max-width:500px){.bm-compare{font-size:14px}}</style><style>
+/* Keutamaan tindakan dan akses mudah alih */
+.bm-skip{position:fixed;top:8px;left:12px;padding:14px;background:#fff;z-index:100;transform:translateY(-150%)}.bm-skip:focus{transform:none}
+#try-menu{scroll-margin-top:92px}
+#calc .btns{grid-column:1/-1;order:10}
+#calc .field select,#calc .field input{background:white;color:#172134}
+#calc .field select:disabled{opacity:.7}
+#calc .cost-breakdown,#cost,.price,#c-total{font-variant-numeric:tabular-nums}
+#calc [hidden],#calc .order-addons{display:none!important}
+#calc .field small{font-size:13px;font-weight:500}
+#calc .calc-qty{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:6px}
+#calc .calc-qty input{text-align:center;appearance:textfield}
+.calc-qty input::-webkit-inner-spin-button{appearance:none}
+.calc-qty button{background:#30415e;color:white;border:1px solid #75829a;border-radius:11px;font-size:22px;cursor:pointer;min-height:48px}
+.calc-qty button:disabled{opacity:.55;cursor:default}
+#harga .plan .btn,.nav .btn,.hero-cta .btn,#c-go{min-height:46px;line-height:1.3}
+#harga .plan .btn-green,.nav .btn-green,.hero-cta .btn-green,#c-go{background:#b93210;color:white}
+#harga .plan .btn-green:hover,.nav .btn-green:hover,.hero-cta .btn-green:hover,#c-go:hover{background:#912508}
+#harga .plan.is-match h3{color:#aa300f}
+#harga .plan.is-match h3:after{content:'Dipilih';margin-left:12px;vertical-align:middle;font:600 12px/1 Inter,system-ui,sans-serif;padding:5px 9px;background:#fff1e8;border-radius:20px}
+@media(min-width:801px){#calc{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}#calc .cost-breakdown{grid-column:1/-1}}
+@media(max-width:640px){.hero .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:9px}.hero .hero-cta .btn{padding:12px 8px;font-size:14px;text-align:center;width:100%}.hero .hero-cta .btn:first-child{grid-column:1/-1;font-size:16px}.nav .wrap{gap:8px}.nav .btn{padding:9px 11px}#harga .plan{padding:20px}#calc .cost-breakdown{grid-template-columns:1fr}}
+@media(max-width:375px){.nav .brand img{width:28px;height:28px}.nav .brand b{font-size:16px}.nav .brand small{display:none}.nav .btn{font-size:12px;padding:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
 <body>
 
-<nav class="nav" aria-label="Utama">
+<a class="bm-skip" href="#harga">Terus ke pilihan pelan</a><nav class="nav" aria-label="Utama">
   <div class="wrap">
     <a class="brand" href="#" aria-label="BinaMenu"><img src="/binamenu-logo.svg" alt=""><span class="brand-copy"><b>Bina<em>Menu</em></b><small>Malaysia’s simplest tap-to-menu solution.</small></span></a>
     <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><div class="nav-links" id="site-nav">
@@ -303,7 +327,7 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
         <a class="btn btn-ghost" href="#harga">Lihat harga</a>
       </div>
       <ul class="hero-points">
-        <li>Tiada app untuk dimuat turun</li>
+        <li>Tiada aplikasi perlu dimuat turun</li>
         <li>Pesanan meja dari RM69/bulan</li>
         <li>Kad NFC pilihan · RM20 sekali bayar setiap kad</li>
       </ul>
@@ -397,7 +421,7 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
           <li>Pelanggan pesan terus dari meja</li>
           <li>Pesanan muncul di skrin kru ikut nombor meja</li>
           <li>Pilihan dan catatan item (kurang manis, pedas)</li>
-          <li>Mod pelayan: kru ambil order guna telefon</li>
+          <li>Kru boleh ambil pesanan melalui telefon</li>
           <li>Laporan penggunaan mingguan</li>
         </ul>
         <a class="btn btn-green" href="#calc" data-plan="Smart">Pilih Smart</a>
@@ -449,7 +473,7 @@ section[id],#calc,#try-menu{scroll-margin-top:96px}
       <label class="field" for="c-plan">Pelan
         <select id="c-plan"><option value="Lite">Lite · RM29/bulan</option><option value="Smart">Smart · RM69/bulan</option><option value="Pro">Pro · RM99/bulan</option></select>
       </label>
-      <label class="field" for="c-tables">Bilangan kad PVC NFC (RM20/kad)<input id="c-tables" required inputmode="numeric" type="number" min="0" max="200" value="1"></label>
+      <div class="field"><label for="c-tables">Kad NFC · RM20 sekeping</label><div class="calc-qty"><button type="button" id="less" aria-label="Kurangkan satu kad">−</button><input id="c-tables" required inputmode="numeric" type="number" min="0" max="200" value="1" aria-describedby="card-help"><button type="button" id="more" aria-label="Tambah satu kad">+</button></div><small id="card-help">Pilih 0 untuk menu tanpa kad NFC.</small></div>
       <label class="field" for="c-way">Cara terima
         <select id="c-way"><option value="pos">Pos</option><option value="pasang">Pemasangan (Kota Bharu)</option></select>
       </label>
@@ -539,9 +563,13 @@ function calc(){
  
  const plan=$("c-plan").value,way=$("c-way").value;
  const sets=Math.max(0,Math.min(200,parseInt($("c-tables").value,10)||0));
+ $("less").disabled=sets===0;
+ $("more").disabled=sets===200;
+ $("c-way").disabled=!sets;
+ $("c-way").closest("label").hidden=!sets;
  const monthly=PRICE[plan]+(selectedAddons.has("BinaPOS")?50:0); const total=monthly+sets*SET; $("monthly-total").textContent="RM"+monthly+"/bulan"; $("hardware-total").textContent="RM"+(sets*SET);
  $("c-total").textContent="RM"+total;
- $("c-detail").textContent=`RM${monthly} bulan pertama + ${sets} kad PVC NFC × RM${SET} · kemudian RM${monthly}/bulan`+(way==="pos"?" · kos pos dikira di checkout":" · pemasangan melalui sebut harga")+(selectedAddons.has("BinaPOS")?" · termasuk BinaPOS RM50/bulan":"");
+ $("c-detail").textContent=`RM${monthly} bulan pertama + ${sets} kad PVC NFC × RM${SET} · kemudian RM${monthly}/bulan`+(!sets?"":way==="pos"?" · kos pos dikira semasa tempahan":" · pemasangan melalui sebut harga")+(selectedAddons.has("BinaPOS")?" · termasuk BinaPOS RM50/bulan":"");
  $("estimate").dataset.plan=plan;
  $("estimate").textContent="Kira kos "+plan+" →";
  $("need").value=plan;
@@ -549,10 +577,11 @@ function calc(){
  $("c-go").textContent="Teruskan ke tempahan";
  return {plan,way,sets,total,monthly};
 }
+for(const [id,by] of [["less",-1],["more",1]])$(id).onclick=()=>{$("c-tables").value=Math.max(0,Math.min(200,calc().sets+by));calc()};
 $("need").addEventListener("change",()=>{$("c-plan").value=$("need").value;$("f-plan").value=$("need").value;calc()});
-["c-plan","c-tables","c-way"].forEach(id=>$(id).addEventListener("input",calc));
+["c-plan","c-tables","c-way"].forEach(id=>$(id).addEventListener("input",()=>{calc();$("f-plan").value=$("c-plan").value}));
 calc();
-$("calc").addEventListener("submit",e=>{e.preventDefault();const c=calc();location.href="/checkout.html?"+new URLSearchParams({plan:c.plan,qty:String(c.sets),pos:selectedAddons.has("BinaPOS")?"1":"0",way:c.way}).toString()});
+$("calc").addEventListener("submit",e=>{e.preventDefault();const c=calc();location.href="/checkout.html?"+new URLSearchParams({plan:c.plan,qty:String(c.sets),pos:selectedAddons.has("BinaPOS")?"1":"0",way:c.sets?c.way:"pos"}).toString()});
 document.querySelectorAll("[data-plan]").forEach((a) => a.addEventListener("click", () => {
   $("f-plan").value = a.dataset.plan;
   if (a.dataset.plan in PRICE) { $("c-plan").value = a.dataset.plan; calc(); }
